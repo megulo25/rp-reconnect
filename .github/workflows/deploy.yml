@@ -24,13 +24,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Reports where Pages serves the site: https://<user>.github.io/<repo>/
+      # by default, or the custom domain's root once one is set in
+      # Settings → Pages. The build adapts to either.
+      - id: pages
+        uses: actions/configure-pages@v5
       - name: Build
-        # With the custom domain (public/CNAME) the site lives at the root.
-        # To serve from https://<user>.github.io/<repo>/ instead, delete
-        # public/CNAME and set SITE/BASE below accordingly.
         env:
-          SITE: https://rp-reconnect.org
-          BASE: /
+          SITE: ${{ steps.pages.outputs.origin }}
+          BASE: ${{ steps.pages.outputs.base_path || '/' }}
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

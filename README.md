@@ -38,14 +38,14 @@ Until an endpoint is filled in, that form shows a "not connected yet" message in
 2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
 
+The site is live at https://megulo25.github.io/rp-reconnect/ until a custom domain is set. The workflow builds for whichever address Pages reports, so no code changes are needed when you switch.
+
 ### Pointing rp-reconnect.org at GitHub
 
-`public/CNAME` already contains `rp-reconnect.org`. When you're ready to switch over:
+When you're ready to switch over:
 
-1. In **Settings → Pages → Custom domain**, enter `rp-reconnect.org` and save.
+1. In **Settings → Pages → Custom domain**, enter `rp-reconnect.org` and save, then re-run the deploy workflow (or push any commit).
 2. At your DNS provider (GoDaddy DNS can stay even if hosting moves), set:
    - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME` record for `www` → `<your-github-username>.github.io`
 3. Once DNS resolves, tick **Enforce HTTPS**.
-
-To preview at `https://<user>.github.io/<repo>/` before switching DNS, delete `public/CNAME` and in the workflow set `SITE: https://<user>.github.io` and `BASE: /<repo>`.
