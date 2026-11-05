@@ -1,0 +1,161 @@
+---
+// Responsive photo strip with a keyboard-friendly lightbox.
+import { img, thumb } from '../lib/url';
+
+interface Props {
+  images: string[];
+  variant?: 'strip' | 'grid';
+  label?: string;
+}
+const { images, variant = 'strip', label = 'Photo gallery' } = Astro.props;
+---
+
+<div class:list={['gallery', `gallery--${variant}`]} data-gallery>
+  {
+    variant === 'strip' && (
+      <div class="gallery__controls">
+        <button type="button" class="gallery__arrow" data-dir="-1" aria-label="Previous photos">
+          ‹
+        </button>
+        <button type="button" class="gallery__arrow" data-dir="1" aria-label="Next photos">
+          ›
+        </button>
+      </div>
+    )
+  }
+  <ul class="gallery__track" aria-label={label}>
+    {
+      images.map((src, i) => (
+        <li>
+          <button type="button" class="gallery__item" data-full={img(src)} data-index={i} aria-label={`Open photo ${i + 1} of ${images.length}`}>
+            <img src={thumb(src)} alt="" loading="lazy" decoding="async" />
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <img alt="" />
+    <button type="button" class="lightbox__close" aria-label="Close">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next photo">›</button>
+  </dialog>
+</div>
+
+<style>
+  .gallery {
+    position: relative;
+  }
+  .gallery__track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .gallery__track li {
+    margin: 0;
+  }
+  .gallery--strip .gallery__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(240px, 32vw, 420px);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+  }
+  .gallery--strip .gallery__track::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery--strip li {
+    scroll-snap-align: start;
+  }
+  .gallery--strip .gallery__item {
+    aspect-ratio: 4 / 5;
+  }
+  .gallery--grid .gallery__track {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+  .gallery--grid .gallery__item {
+    aspect-ratio: 1;
+  }
+  .gallery__item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: var(--stone);
+  }
+  .gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .gallery__item:hover img {
+    transform: scale(1.05);
+  }
+  .gallery__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .gallery__arrow {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .gallery__arrow:hover {
+    background: rgba(127, 163, 131, 0.2);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.gallery__track')!;
+    const items = [...root.querySelectorAll<HTMLButtonElement>('.gallery__item')];
+    const dialog = root.querySelector<HTMLDialogElement>('dialog')!;
+    const big = dialog.querySelector('img')!;
+    let index = 0;
+
+    root.querySelectorAll<HTMLButtonElement>('.gallery__arrow').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.8, behavior: 'smooth' });
+      })
+    );
+
+    const show = (i: number) => {
+      index = (i + items.length) % items.length;
+      big.src = items[index].dataset.full!;
+    };
+    items.forEach((item, i) =>
+      item.addEventListener('click', () => {
+        show(i);
+        dialog.showModal();
+      })
+    );
+    dialog.querySelector('.lightbox__close')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('.lightbox__nav--prev')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('.lightbox__nav--next')!.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+  });
+</script>

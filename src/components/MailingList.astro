@@ -1,0 +1,64 @@
+---
+import AjaxForm from './AjaxForm.astro';
+import { thumb } from '../lib/url';
+---
+
+<section class="mailing" aria-labelledby="mailing-title">
+  <div class="container mailing__inner" data-reveal>
+    <img class="mailing__img" src={thumb('mailing-circle.jpg')} alt="Renascence Project" loading="lazy" width="360" height="360" />
+    <div class="mailing__body">
+      <span class="eyebrow">Stay connected</span>
+      <h2 id="mailing-title">Join Our Mailing List</h2>
+      <AjaxForm name="newsletter" submitLabel="Sign Up" success="You’re on the list — thank you for joining us!" buttonClass="btn btn--primary">
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label for="ml-name" class="sr-only">Name</label>
+            <input class="input" id="ml-name" name="name" type="text" placeholder="Name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="ml-email" class="sr-only">Email Address</label>
+            <input class="input" id="ml-email" name="email" type="email" placeholder="Email Address" autocomplete="email" required />
+          </div>
+        </div>
+      </AjaxForm>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mailing {
+    background: linear-gradient(135deg, var(--sage-deep), var(--forest));
+    color: var(--white);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .mailing__inner {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 800px) {
+    .mailing__inner {
+      grid-template-columns: auto 1fr;
+    }
+  }
+  .mailing__img {
+    width: clamp(180px, 24vw, 280px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid rgba(255, 255, 255, 0.12);
+    margin-inline: auto;
+  }
+  .mailing h2 {
+    color: var(--white);
+  }
+  .mailing .eyebrow {
+    color: var(--teal-bright);
+  }
+  .mailing :global(.form__status[data-state='ok']) {
+    color: #cfe8d2;
+  }
+  .mailing :global(.form__status[data-state='error']) {
+    color: #ffc9bd;
+  }
+</style>

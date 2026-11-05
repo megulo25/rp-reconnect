@@ -1,0 +1,366 @@
+---
+import Base from '../layouts/Base.astro';
+import { events } from '../data/events';
+import { url } from '../lib/url';
+
+const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start));
+const icsUrl = new URL(url('/events.ics'), Astro.site).href;
+const webcal = icsUrl.replace(/^https?:/, 'webcal:');
+const calName = encodeURIComponent('Renascence Project Events');
+const subscribe = [
+  { label: 'Google Calendar', href: `https://www.google.com/calendar/render?cid=${encodeURIComponent(webcal)}` },
+  { label: 'iCalendar', href: webcal },
+  {
+    label: 'Outlook 365',
+    href: `https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=${encodeURIComponent(webcal)}&name=${calName}`,
+  },
+  {
+    label: 'Outlook Live',
+    href: `https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=${encodeURIComponent(webcal)}&name=${calName}`,
+  },
+  { label: 'Export .ics file', href: url('/events.ics') },
+];
+---
+
+<Base title="Upcoming Events – Renascence Project">
+  <section class="section events">
+    <div class="container">
+      <header class="events__head" data-reveal>
+        <span class="eyebrow">Get Involved</span>
+        <h1>Events</h1>
+      </header>
+
+      <div class="toolbar" role="search">
+        <label class="search">
+          <span class="sr-only">Search for events by keyword</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3m0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11" /></svg>
+          <input class="input" type="search" placeholder="Search for events" data-search />
+        </label>
+        <div class="views" role="tablist" aria-label="Event views">
+          <button type="button" role="tab" aria-selected="true" data-view="list">List</button>
+          <button type="button" role="tab" aria-selected="false" data-view="month">Month</button>
+        </div>
+      </div>
+
+      <div data-panel="list">
+        <ol class="event-list">
+          {
+            sorted.map((e) => {
+              const d = new Date(e.start);
+              return (
+                <li class="event" data-end={e.end ?? e.start} data-text={`${e.title} ${e.location ?? ''} ${e.description ?? ''}`.toLowerCase()}>
+                  <time class="event__date" datetime={e.start}>
+                    <span>{d.toLocaleString('en-US', { month: 'short', timeZone: 'America/Los_Angeles' })}</span>
+                    <strong>{d.toLocaleString('en-US', { day: 'numeric', timeZone: 'America/Los_Angeles' })}</strong>
+                  </time>
+                  <div>
+                    <p class="event__when">
+                      {d.toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' })}
+                    </p>
+                    <h2 class="event__title">{e.link ? <a href={e.link}>{e.title}</a> : e.title}</h2>
+                    {e.location && <p class="event__loc">{e.location}</p>}
+                    {e.description && <p>{e.description}</p>}
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+        <p class="notice" data-empty hidden>There are no upcoming events.</p>
+      </div>
+
+      <div data-panel="month" hidden>
+        <div class="month__nav">
+          <button type="button" class="month__btn" data-month="-1" aria-label="Previous month">‹</button>
+          <h2 class="month__label" data-month-label></h2>
+          <button type="button" class="month__btn" data-month="1" aria-label="Next month">›</button>
+        </div>
+        <div class="month__grid" data-month-grid></div>
+      </div>
+
+      <details class="subscribe">
+        <summary class="btn btn--ghost">Subscribe to calendar</summary>
+        <ul>
+          {subscribe.map((s) => <li><a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <script is:inline type="application/json" id="events-data" set:html={JSON.stringify(sorted)} />
+</Base>
+
+<style>
+  .events {
+    padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5rem));
+  }
+  .events__head h1 {
+    margin-bottom: 1.5rem;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+  }
+  .search {
+    position: relative;
+    flex: 1 1 280px;
+  }
+  .search svg {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    fill: var(--muted);
+  }
+  .search .input {
+    padding-left: 2.6rem;
+  }
+  .views {
+    display: flex;
+    background: var(--sand);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .views button {
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+  .views button[aria-selected='true'] {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 2px 8px -3px rgba(0, 0, 0, 0.2);
+  }
+  .event-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .event {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--stone);
+  }
+  .event__date {
+    display: grid;
+    text-align: center;
+    align-content: start;
+    line-height: 1.1;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--teal-deep);
+  }
+  .event__date strong {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    color: var(--ink);
+  }
+  .event__when {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .event__title {
+    font-size: 1.7rem;
+    margin: 0.2rem 0 0.4rem;
+  }
+  .event__loc {
+    font-weight: 500;
+  }
+  .notice {
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--teal);
+    background: var(--white);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: var(--shadow);
+  }
+  .month__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .month__label {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+  .month__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .month__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--stone);
+    border: 1px solid var(--stone);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .month__grid :global(.dow) {
+    background: var(--sand);
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+  .month__grid :global(.day) {
+    background: var(--white);
+    min-height: 92px;
+    padding: 0.4rem;
+    font-size: 0.85rem;
+  }
+  .month__grid :global(.day.is-out) {
+    background: #faf8f4;
+    color: #b6b1a6;
+  }
+  .month__grid :global(.day.is-today) {
+    box-shadow: inset 0 0 0 2px var(--teal);
+  }
+  .month__grid :global(.day a),
+  .month__grid :global(.day span.ev) {
+    display: block;
+    margin-top: 0.25rem;
+    padding: 0.15rem 0.35rem;
+    border-radius: 6px;
+    background: rgba(42, 159, 174, 0.12);
+    color: var(--teal-deep);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .subscribe {
+    margin-top: 2.5rem;
+  }
+  .subscribe summary {
+    list-style: none;
+  }
+  .subscribe summary::-webkit-details-marker {
+    display: none;
+  }
+  .subscribe ul {
+    list-style: none;
+    padding: 0.5rem;
+    margin: 0.75rem 0 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 280px;
+  }
+  .subscribe li {
+    margin: 0;
+  }
+  .subscribe a {
+    display: block;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .subscribe a:hover {
+    background: var(--sand);
+  }
+</style>
+
+<script>
+  type Ev = { title: string; start: string; end?: string; link?: string };
+  const data: Ev[] = JSON.parse(document.getElementById('events-data')!.textContent || '[]');
+  const now = Date.now();
+
+  // List view: hide past events and filter by keyword.
+  const items = [...document.querySelectorAll<HTMLElement>('.event')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const search = document.querySelector<HTMLInputElement>('[data-search]')!;
+  const applyFilter = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((el) => {
+      const upcoming = new Date(el.dataset.end!).getTime() >= now;
+      const match = !q || el.dataset.text!.includes(q);
+      el.hidden = !(upcoming && match);
+      if (!el.hidden) shown++;
+    });
+    empty.hidden = shown > 0;
+    empty.textContent = q ? `There are no upcoming events matching “${search.value.trim()}”.` : 'There are no upcoming events.';
+  };
+  search.addEventListener('input', applyFilter);
+  applyFilter();
+
+  // View switching.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
+  tabs.forEach((t) =>
+    t.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.view));
+    })
+  );
+
+  // Month view.
+  const grid = document.querySelector<HTMLElement>('[data-month-grid]')!;
+  const label = document.querySelector<HTMLElement>('[data-month-label]')!;
+  const cursor = new Date();
+  cursor.setDate(1);
+  const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+  const render = () => {
+    label.textContent = cursor.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    grid.innerHTML = '';
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d) => {
+      const el = document.createElement('div');
+      el.className = 'dow';
+      el.textContent = d;
+      grid.append(el);
+    });
+    const start = new Date(cursor);
+    start.setDate(1 - start.getDay());
+    for (let i = 0; i < 42; i++) {
+      const day = new Date(start);
+      day.setDate(start.getDate() + i);
+      const cell = document.createElement('div');
+      cell.className = 'day';
+      if (day.getMonth() !== cursor.getMonth()) cell.classList.add('is-out');
+      if (sameDay(day, new Date())) cell.classList.add('is-today');
+      cell.textContent = String(day.getDate());
+      data
+        .filter((e) => sameDay(new Date(e.start), day))
+        .forEach((e) => {
+          const tag = document.createElement(e.link ? 'a' : 'span');
+          tag.className = 'ev';
+          tag.textContent = e.title;
+          if (e.link) (tag as HTMLAnchorElement).href = e.link;
+          cell.append(tag);
+        });
+      grid.append(cell);
+    }
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-month]').forEach((b) =>
+    b.addEventListener('click', () => {
+      cursor.setMonth(cursor.getMonth() + Number(b.dataset.month));
+      render();
+    })
+  );
+  render();
+</script>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { img } from '../lib/url';
+---
+
+<Base
+  title="Newsletter Sign-Up - Renascence Project - Tribal Land Education"
+  description="Join Renascence Project in tribal land education. Empower communities by getting involved today. Get involved."
+>
+  <section class="section newsletter">
+    <div class="container split">
+      <div data-reveal>
+        <span class="eyebrow">Newsletter</span>
+        <h1>Join Our Movement for Change</h1>
+        <p class="lede">
+          At Renascence, we believe that healing the land and empowering communities is a collective effort. By joining our
+          newsletter, you'll be a part of a movement dedicated to revitalizing Indigenous stewardship and restoring our
+          local ecosystems. You'll receive updates on our latest projects, upcoming events, and opportunities to get
+          involved in our work.
+        </p>
+        <a class="btn btn--primary" href="#mailing-title">Sign up below ↓</a>
+      </div>
+      <img class="photo" src={img('GettyImages-1550071750-min-scaled.jpg')} alt="Renascence Project" data-reveal />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .newsletter {
+    padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 6rem));
+  }
+  .newsletter h1 {
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+  }
+  .newsletter .photo {
+    aspect-ratio: 4 / 3;
+  }
+</style>

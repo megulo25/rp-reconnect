@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Page Not Found - Renascence Project" mailingList={false}>
+  <section class="section nf">
+    <div class="narrow center">
+      <span class="eyebrow">404</span>
+      <h1>This trail doesn’t lead anywhere</h1>
+      <p class="lede">The page you’re looking for may have moved. Let’s get you back on the path.</p>
+      <a class="btn btn--primary" href={url('/')}>Return Home</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-top: calc(var(--header-h) + 6rem);
+    min-height: 70vh;
+  }
+</style>

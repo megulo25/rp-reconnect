@@ -1,0 +1,265 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { img, thumb } from '../lib/url';
+
+type Partner = { name: string; logo?: string; paragraphs: string[]; listIntro?: string; list?: string[]; outro?: string };
+type Program = { id: string; title: string; image: string; intro: string; partners: Partner[] };
+
+const programs: Program[] = [
+  {
+    id: 'cultural-competency',
+    title: 'Cultural Competency Trainings',
+    image: '83e07314-3470-480c-81e8-85f4318493b7-scaled.jpg',
+    intro:
+      'Our cultural competency trainings are designed to help land managers, volunteers, and organizations integrate Indigenous perspectives into their work while learning about Kumeyaay philosophy and the lasting impacts of historical traumas. Through a combination of in-person and virtual workshops, we provide practical guidance on how conservation activities can impact cultural sites and offer best practices to avoid disturbance and build sustainable relationships within the Kumeyaay community. Our goal is to ensure that environmental projects are culturally informed and rooted in reciprocity and respect.',
+    partners: [
+      {
+        name: 'San Diego Bird Alliance',
+        logo: 'JHe7UXyE1Yo4lDu7wolCpO7ha1cfpAVCqlFhIIEV.png',
+        paragraphs: [
+          'As part of our Cultural Competency Trainings, we partner with the San Diego Bird Alliance to introduce Kumeyaay perspectives and Traditional Ecological Knowledge (TEK) into the large-scale ReWild Mission Bay initiative. We educate partners on Kumeyaay history and guide them in creating more inclusive conservation practices.',
+        ],
+        listIntro: 'This collaboration has led to several lasting impacts:',
+        list: [
+          'The Bird Alliance now evaluates projects for potential impacts on cultural resources.',
+          'Cultural monitors are integrated into invasive species removal projects to educate volunteers on Kumeyaay history.',
+          'The partnership created a dedicated Kumeyaay liaison role within the Bird Alliance to strengthen communication with the community.',
+          'Kumeyaay presence has been integrated into public programs like "Love Your Wetlands Day," where community members participate in activities such as tule boat building.',
+        ],
+      },
+      {
+        name: 'The Museum of Us',
+        logo: 'unnamed.png',
+        paragraphs: [
+          'We delivered a comprehensive, multi-year cultural competency training series to the Museum of Us, designed to educate all levels of their staff on Kumeyaay history, values, and cultural practices.',
+        ],
+        listIntro: 'Key elements of the training included:',
+        list: [
+          'A bus tour to significant Kumeyaay sites.',
+          'An immersive session on Kumeyaay cosmology and philosophy, combined with storytelling and bird singing.',
+          'An exchange at the Sycuan Cultural Center, where museum staff learned from Kumeyaay-led preservation practices.',
+          'Classroom training on post-colonial trauma and Kumeyaay history.',
+        ],
+        outro:
+          "This partnership has led to lasting impacts, including a shift in the museum's internal culture toward long-term partnership and inclusivity.",
+      },
+    ],
+  },
+  {
+    id: 'ethnoecology',
+    title: 'Ethnoecology and Conservation',
+    image: 'dd0c8916-e61f-44ec-a0e1-540a659a19f4-scaled.jpg',
+    intro:
+      'Our Ethnoecology and Conservation programs are designed to restore the vital connection between people and place. We work to reintroduce traditional management practices, which includes habitat restoration and native planting. By developing strategic access, we create meaningful benefits for both the community and the environment, ensuring our work is rooted in respect and long-term sustainability.',
+    partners: [
+      {
+        name: 'San Diego Canyonlands',
+        logo: 'SanDiegoCanyonlandsLogo.webp',
+        paragraphs: [
+          'As part of our Cultural Ecology and Conservation program, we are partnering with San Diego Canyonlands to create a new model for land management that blends Kumeyaay Traditional Ecological Knowledge (TEK) with contemporary conservation practices. We work to reintroduce traditional management practices, which includes habitat restoration and native planting. By doing so, we create meaningful benefits for both the community and the environment, ensuring our work is rooted in respect and long-term sustainability.',
+        ],
+        listIntro: 'We are working with them to:',
+        list: [
+          'Integrate cultural competency training into their planning to influence how cultural resources are addressed.',
+          'Help them apply TEK and ethnoecology practices to their work for a more holistic approach to conservation.',
+          'Foster a reciprocal relationship between people and nature by reconnecting the Kumeyaay community with their ancestral lands.',
+        ],
+      },
+      {
+        name: 'San Diego CoastKeeper',
+        logo: 'unnamed-1.png',
+        paragraphs: [
+          'We are partnering with San Diego Coastkeeper, bringing in TEK elements through a traditional perspective to inform water and wetlands restoration efforts. We are collaborating with them to ensure a cultural perspective and access are integrated into the restoration of our waterways and coastal environments.',
+        ],
+        listIntro: 'We are working with them to:',
+        list: [
+          'Re-establish a connection between the Kumeyaay community and their ancestral coastal areas.',
+          'Fund coastal access and education for community members to participate in this work.',
+          "Integrate Kumeyaay TEK with Coastkeeper's scientific and legal strategies to address issues like water contamination.",
+          'Introduce Kumeyaay community members to water quality monitoring programs, providing stipends and transportation to support their participation.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'education',
+    title: 'Education and Community Collaboration',
+    image: 'e62966e5-e40a-4218-9e90-3a204398dd2e.jpg',
+    intro:
+      'Our Education and Community Collaboration programs are designed to foster authentic Indigenous presence and leadership across regional institutions and lands. We partner with cultural and environmental organizations to integrate Kumeyaay perspectives into public programming and facilitate traditional practices like community harvesting. By guiding our partners in meaningful youth engagement and collaborative stewardship, we ensure that Kumeyaay voices remain at the forefront of community education and environmental restoration.',
+    partners: [
+      {
+        name: 'Balboa Park Cultural Partnership',
+        logo: 'balboa-park-cultural-partnership.png',
+        paragraphs: [
+          'We partner with Balboa Park museums to ensure an active Indigenous presence and integrate Kumeyaay perspectives. We provide cultural competency trainings and consultations to educate institutions on Kumeyaay history and guide them in building partnerships rooted in reciprocity and trust. Our work helps design meaningful, sustainable programming that embeds Kumeyaay leadership and cultural inclusion into the organizational culture, ensuring Kumeyaay voices remain centered for long-term, generational change.',
+        ],
+        listIntro: 'The museums we work with are:',
+        list: [
+          'ICA San Diego',
+          'Mingei International Museum',
+          'The San Diego Museum of Art / MOPA@SDMA',
+          'The Old Globe',
+          'Fleet Science Center',
+          'Japanese Friendship Garden and Museum',
+          'Museum of Us',
+          'San Diego Model Railroad Museum',
+          'San Diego Natural History Museum',
+          'Forever Balboa Park',
+          'San Diego History Center',
+          'Balboa Art Conservation Center (BACC)',
+        ],
+      },
+      {
+        name: 'Youth Programming',
+        paragraphs: [
+          'We offer guidance to our partners on how to involve and encourage Indigenous youth participation in their programming. Through a process of consulting and matching, we ensure these partnerships create authentic, lasting connections.',
+        ],
+      },
+      {
+        name: 'Community Harvesting',
+        logo: 'JHe7UXyE1Yo4lDu7wolCpO7ha1cfpAVCqlFhIIEV.png',
+        paragraphs: [
+          'We partner with the San Diego Bird Alliance to identify key areas for community harvesting, including their local properties. We coordinate directly with the Kumeyaay community to facilitate harvesting and ensure resources are distributed where they are needed most.',
+        ],
+      },
+    ],
+  },
+];
+---
+
+<Base title="Programs - Renascence Project" overlayHeader>
+  <PageHero title="Explore Our Programs" image="Hero2.webp">
+    <img class="emblem" src={img('community-1.webp')} alt="" width="72" height="72" />
+    <p class="tagline">Grounded in <strong>culture</strong><br />Guided by <strong>community</strong></p>
+  </PageHero>
+
+  <nav class="jump container" aria-label="Programs">
+    {programs.map((p, i) => <a href={`#${p.id}`}><span>0{i + 1}</span>{p.title}</a>)}
+  </nav>
+
+  {
+    programs.map((p, i) => (
+      <section id={p.id} class:list={['section', 'program', { 'section--sand': i % 2 === 1 }]}>
+        <div class="container">
+          <div class="split program__head" data-reveal>
+            <img class="photo" src={thumb(p.image)} alt="" loading="lazy" />
+            <div>
+              <span class="eyebrow">Program 0{i + 1}</span>
+              <h2>{p.title}</h2>
+              <p class="lede">{p.intro}</p>
+            </div>
+          </div>
+          <div class="partner-grid">
+            {p.partners.map((partner) => (
+              <article class="card partner" data-reveal>
+                <div class="card__body">
+                  <header class="partner__head">
+                    {partner.logo && <img src={img(partner.logo)} alt="" loading="lazy" />}
+                    <h3>{partner.name}</h3>
+                  </header>
+                  {partner.paragraphs.map((t) => (
+                    <p>{t}</p>
+                  ))}
+                  {partner.listIntro && <p>{partner.listIntro}</p>}
+                  {partner.list && (
+                    <ul class:list={{ 'two-col': partner.list.length > 8 }}>
+                      {partner.list.map((li) => (
+                        <li>{li}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {partner.outro && <p>{partner.outro}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .emblem {
+    margin: 0.5rem auto 1rem;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  }
+  .tagline {
+    letter-spacing: 0.12em;
+    font-size: 1.05rem !important;
+  }
+  .tagline strong {
+    color: var(--teal-bright);
+    font-weight: 500;
+  }
+  .jump {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-top: clamp(-3.5rem, -5vw, -2rem);
+    position: relative;
+    z-index: 2;
+  }
+  .jump a {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.25rem 1.5rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .jump a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .jump span {
+    font-size: 0.95rem;
+    color: var(--teal-deep);
+  }
+  .program__head .photo {
+    aspect-ratio: 4 / 3;
+  }
+  .partner-grid {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    align-items: start;
+  }
+  .partner__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .partner__head img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--sand);
+    padding: 6px;
+    flex: none;
+  }
+  .partner__head h3 {
+    margin: 0;
+  }
+  .partner p,
+  .partner li {
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+  }
+  .two-col {
+    columns: 2 220px;
+    column-gap: 2rem;
+  }
+</style>

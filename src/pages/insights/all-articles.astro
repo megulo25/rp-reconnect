@@ -1,0 +1,233 @@
+---
+import Insights from '../../layouts/Insights.astro';
+import { img, thumb } from '../../lib/url';
+---
+
+<Insights title="All Articles - Renascence Project" heading="ALL / ARTICLES" search>
+  <h2 class="label">Our Articles</h2>
+  <div class="articles" data-articles>
+    <article class="article-card" data-text="restoring a people to mission bay revitalizing historic kumeyaay land rebekah loveless brandon linton wetland de anza">
+      <button type="button" class="article-card__btn" data-open="mission-bay">
+        <img src={thumb('KF-sunrise-RL.jpg')} alt="" loading="lazy" />
+        <div class="article-card__body">
+          <h3>Restoring a People to Mission Bay, Revitalizing Historic Kumeyaay Land</h3>
+          <p class="byline">◼ Rebekah Loveless &amp; Brandon Linton, ’Lipay (Kumeyaay)/Cupa</p>
+          <p>
+            San Diego’s indigenous people, the Kumeyaay, inhabited the Mission Bay area for years before they were pushed
+            off their traditional lands. With their presence, community, and partnership, we have the opportunity to salvage
+            and restore a small portion of the original wetland in Mission Bay and revitalize historic Native American land.
+          </p>
+          <span class="read">Read article →</span>
+        </div>
+      </button>
+    </article>
+  </div>
+  <p class="no-results" data-no-results hidden>No articles match your search.</p>
+
+  <h2 class="label">Articles We Like</h2>
+  <div class="articles">
+    <article class="article-card" data-text="parcel 3 times the size of manhattan returned to northern calif tribe yurok klamath land back">
+      <a class="article-card__btn" href="https://www.sfgate.com/bayarea/article/parcel-size-manhattan-returned-california-tribe-20363588.php" target="_blank" rel="noopener">
+        <img src={img('ratio3x2_960.webp')} alt="" loading="lazy" />
+        <div class="article-card__body">
+          <h3>Parcel 3 times the size of Manhattan returned to Northern Calif. tribe</h3>
+          <p class="byline">◼ Sam Mauhay-Moore</p>
+          <p>
+            More than 47,000 acres of land along Northern California’s Klamath River was recently returned to the Yurok Tribe
+            in the state’s largest land back deal to date.
+          </p>
+          <span class="read">Read on SFGATE ↗</span>
+        </div>
+      </a>
+    </article>
+  </div>
+
+  <dialog class="reader" id="mission-bay" aria-labelledby="mb-title">
+    <button type="button" class="reader__close" aria-label="Close article">×</button>
+    <article>
+      <h2 id="mb-title">Restoring a People to Mission Bay, Revitalizing Historic Kumeyaay Land</h2>
+      <p class="lede">
+        San Diego’s indigenous people, the Kumeyaay, inhabited the Mission Bay area for years before they were pushed off
+        their traditional lands. With their presence, community, and partnership, we have the opportunity to salvage and
+        restore a small portion of the original wetland in Mission Bay and revitalize historic Native American land.
+      </p>
+      <p class="byline">Rebekah Loveless &amp; Brandon Linton, ’Lipay (Kumeyaay)/Cupa · February 8, 2023</p>
+      <figure>
+        <img src={img('Kumeyaay-canoe_SDhar.jpg')} alt="San Diego Audubon Society - Kumeyaay land" loading="lazy" />
+      </figure>
+      <p>
+        Prior to the Mission era, San Diego’s indigenous people, the Kumeyaay, inhabited the coasts, valleys, mountains, and
+        deserts of California and Baja. While many have historically been confined to reservations, cut off by borders,
+        forced into assimilation, or found other means of survival, their connection and love of their homeland has gone
+        unchanged since the birth of time. Fortunately, the Kumeyaay are resilient and remain in their unceded homeland.
+        With their presence, community, and partnership, we have the opportunity to salvage and restore a small portion of
+        the original wetland in Mission Bay and revitalize historic Native American land.
+      </p>
+      <p>
+        Through the De Anza area, the City has before them an opportunity for restoration of our depleted wetlands.
+        Restoration of our capacity to enjoy our natural resources. Restoration of natural habitat for wildlife and plant
+        life, and restoration of space for the original inhabitants to reestablish their connection with their native
+        Kumeyaay land and have equitable access.
+      </p>
+      <p>
+        Our elected officials have the unique chance to design and support a model project that puts San Diegans first and
+        protects Kumeyaay land. This project will create a space that allows for all inhabitants and visitors alike to enjoy
+        the natural beauty of a functioning wetland and the cultural education brought in by shining a light on the
+        importance of Kumeyaay traditional knowledge through land-management opportunities of historic San Diego native
+        land. The possibilities are endless.
+      </p>
+      <figure>
+        <img src={img('KF-sunrise-RL.jpg')} alt="Kendall-Frost Marsh Reserve - native american land" loading="lazy" />
+      </figure>
+      <p>
+        Those of us with intimate knowledge of the San Diego landscape would love to see the wetlands restored, the natural
+        harmony of man and earth restored, access for Kumeyaay to gather cultural resources and to gather as a people
+        restored. The Wildest plan allows accessibility to all life forms that inhabit San Diego native land, including
+        birds, mollusks, plants, and people. Imagine a place of cultural engagement, healing, and a feeling of welcomeness to
+        all. Not only do we create a place of healing, but also a chance for ecotourism, sustainability, and a chance for us
+        to define who we are to the world as a city and community. If done with the focus of inclusion, this plan could
+        create a legacy of sustainable mixed use.
+      </p>
+      <p class="meta">Photos courtesy of Roy Little and others</p>
+      <p class="meta">
+        Previously Published by <a href="https://rewildmissionbay.org/2023/02/08/restoring-a-people-to-mission-bay-revitalizing-historic-kumeyaay-land/" target="_blank" rel="noopener">ReWild Mission Bay</a>
+      </p>
+    </article>
+  </dialog>
+</Insights>
+
+<style>
+  .label {
+    font-family: var(--font-body);
+    font-size: 0.85rem !important;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal-bright) !important;
+    margin: 3rem 0 1.25rem;
+  }
+  .articles {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .article-card__btn {
+    display: grid;
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    color: inherit !important;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .article-card__btn:hover {
+    border-color: rgba(47, 192, 212, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  @media (min-width: 760px) {
+    .article-card__btn {
+      grid-template-columns: 340px 1fr;
+    }
+  }
+  .article-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+  }
+  .article-card__body {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .article-card h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+  .article-card p {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .byline {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55) !important;
+  }
+  .read {
+    color: var(--teal-bright);
+    font-weight: 500;
+  }
+  .no-results {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .reader {
+    width: min(820px, 94vw);
+    max-height: 90vh;
+    border: 0;
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .reader::backdrop {
+    background: rgba(5, 8, 7, 0.8);
+  }
+  .reader h2 {
+    color: var(--ink) !important;
+    padding-right: 2rem;
+  }
+  .reader .byline {
+    color: var(--muted) !important;
+  }
+  .reader figure {
+    margin: 2rem 0;
+  }
+  .reader figure img {
+    border-radius: var(--radius);
+    margin-inline: auto;
+    max-height: 70vh;
+  }
+  .reader a {
+    color: var(--teal-deep) !important;
+  }
+  .reader .meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .reader__close {
+    position: sticky;
+    top: 0;
+    float: right;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--sand);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
+    const dialog = document.getElementById(btn.dataset.open!) as HTMLDialogElement;
+    btn.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('.reader__close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  });
+
+  const input = document.querySelector<HTMLInputElement>('[data-insights-search]');
+  const cards = [...document.querySelectorAll<HTMLElement>('.article-card')];
+  const none = document.querySelector<HTMLElement>('[data-no-results]')!;
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((c) => {
+      c.hidden = !!q && !c.dataset.text!.includes(q) && !c.textContent!.toLowerCase().includes(q);
+      if (!c.hidden) shown++;
+    });
+    none.hidden = shown > 0;
+  });
+</script>

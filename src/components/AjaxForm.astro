@@ -1,0 +1,73 @@
+---
+// A form that posts to a hosted form endpoint (see src/config.ts) without a
+// page reload, then shows a success or error message.
+import { formEndpoints } from '../config';
+
+interface Props {
+  name: keyof typeof formEndpoints;
+  submitLabel: string;
+  success?: string;
+  class?: string;
+  buttonClass?: string;
+}
+const {
+  name,
+  submitLabel,
+  success = 'Thanks for your message! We’ll be in touch soon.',
+  class: className,
+  buttonClass = 'btn btn--primary',
+} = Astro.props;
+const endpoint = formEndpoints[name];
+---
+
+<form
+  class:list={['form', className]}
+  action={endpoint || undefined}
+  method="POST"
+  data-ajax-form
+  data-success={success}
+>
+  <input type="hidden" name="_form" value={name} />
+  <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  <slot />
+  <div>
+    <button class={buttonClass} type="submit">{submitLabel}</button>
+  </div>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-ajax-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form__status')!;
+      const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const show = (state: 'ok' | 'error' | '', msg: string) => {
+        status.dataset.state = state;
+        status.textContent = msg;
+      };
+
+      if (!form.getAttribute('action')) {
+        show('error', 'This form isn’t connected yet. Please check back soon.');
+        return;
+      }
+
+      button.disabled = true;
+      show('', 'Sending…');
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('ok', form.dataset.success || 'Thank you!');
+      } catch {
+        show('error', 'Something went wrong. Please check your entries and try again.');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

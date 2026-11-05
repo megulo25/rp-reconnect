@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { img } from '../lib/url';
+
+const founders = [
+  {
+    name: 'Brandon Linton',
+    photo: 'Brandon1.jpg',
+    bio: 'Brandon Linton, an enrolled member of the Mesa Grande Band of Mission Indians, began his journey in cultural resources as a way to preserve the stories and heritage of his people. As a young boy, he experienced others telling his people’s stories, and that realization sparked his commitment to reclaiming his community’s voice and connection to the land. What began as preservation has evolved into healing through reconnection. Today, Brandon’s work centers on restoring not only the land and waterways, but also the relationship between people, culture, and place, creating pathways and access for the Kumeyaay community to reclaim their rightful position as active stakeholders and implement traditional practices.',
+    sections: [
+      {
+        title: 'Comprehensive Training and Expertise',
+        html: 'Brandon brings over 20 years of experience in cultural resource monitoring, Native American consultation, and environmental compliance. Brandon trained through the Pechanga Indian Reservation Cultural Monitoring Program and later founded a Native American monitoring company in his homeland of San Diego called, <a href="https://loveless-linton.com/" target="_blank" rel="noopener">Loveless Linton, Inc.</a> His expertise includes project management, cultural coordination, artifact analysis, and fieldwork, with a strong focus on protecting Native American cultural resources and upholding human osteology standards. Over the years, he has collaborated with leading experts in collections management and human osteology, combining technical skill with deep cultural understanding. Through Renascence, Brandon continues his commitment to healing through reconnection, restoring not only the land and waterways, but also the relationship between people, culture, and place.',
+      },
+      {
+        title: 'Business Leader and Advocate',
+        html: 'As the co-founder of two successful cultural resource monitoring firms, including Loveless Linton, Inc., the first Native American–owned full-service archaeological CRM company in San Diego, Brandon has demonstrated strong leadership and deep cultural insight. His work reflects a commitment to advancing Native representation in the field while fostering cultural awareness and education. A dedicated community advocate, he has served as a delegate and council member for the Mesa Grande Band of Mission Indians, a representative on the Kumeyaay Cultural Repatriation Committee (KCRC), and chair of the Kumeyaay Heritage Preservation Committee (KHPC), continuing his lifelong dedication to protecting culture and strengthening community voice.',
+      },
+      {
+        title: 'Promoting Heritage and Connection',
+        html: 'Brandon is passionate about reconnecting individuals to their ancestors, heritage, and communities. His work continues in this space because of his deep commitment to his culture and his people, filling a long-standing void in how Native voices are represented and valued. He actively engages with professionals across disciplines to raise awareness about how their work impacts Native peoples and cultural resources. Through public speaking, conference presentations, and scholarly contributions such as his co-authored chapter in <em>The Ethics of Osteology</em>, Brandon continues to advocate for cultural responsibility, education, and the restoration of balance between people and place.',
+      },
+    ],
+  },
+  {
+    name: 'Rebekah Loveless MA, RPA',
+    photo: 'Rebekah1.jpg',
+    bio: 'Rebekah Loveless’s journey began with a deep fascination for culture and human connection. Drawn to anthropology by a desire to understand people’s stories, she soon recognized how Western archaeology often prioritized authority over collaboration, where archaeologists make decisions and Native communities are merely consulted but not empowered. Partnering with co-founder Brandon Linton, she set out to challenge that structure and redefine what ethical, community-centered archaeology could look like. As a bridge between what is culturally necessary and what is technically accepted, Rebekah uses her expertise to open pathways and reshape existing systems to create access and equity for those historically left out.',
+    sections: [
+      {
+        title: 'Comprehensive Training and Expertise',
+        html: 'Rebekah brings over 20 years of experience in cultural resource management and archaeology, with specialized training in human osteology and San Diego archaeology. She holds both a Bachelor’s and Master’s degree in Anthropology from San Diego State University, where her focus on osteology shaped her early work and commitment to ethical stewardship. A Registered Professional Archaeologist, Rebekah has completed advanced workshops with the American Board of Forensic Anthropology and Arizona State University’s Identification of Archaeological Human Remains program. She has worked closely for many years with the San Diego Medical Examiner’s Office and the Imperial County Coroner, supporting the identification of archaeological human remains in alignment with Native American cultural protocols, a responsibility she is trusted to carry out by the Kumeyaay Cultural Repatriation Committee (KCRC). Known for her technical rigor and cultural sensitivity, Rebekah leads projects with a deep commitment to ethical practice, cultural respect, and community-centered archaeological work.',
+      },
+      {
+        title: 'Business Leader and Advocate',
+        html: 'As a business leader and advocate, Rebekah has co-founded and operated the cultural resource firm Loveless Linton, Inc., dedicated to ethical, community-centered archaeology and equitable access in the field. She challenges traditional power structures in cultural resource management, working to shift decision-making toward collaboration with Native communities. Rebekah is the author of <em>The Repatriation Protocol of Deceased Migrants in San Diego</em>, an in-depth exploration of the archaeological, cultural, and procedural aspects of human movement in the border region. Throughout her career, she has focused on restoring identities, advancing ethical practice, and expanding access to information and pathways that have historically excluded both descendant and Indigenous communities. Through education, research, and advocacy, she continues to build cooperative, culturally-aligned relationships that elevate community voices and protect heritage.',
+      },
+      {
+        title: 'Promoting Connection and Access',
+        html: 'Driven by a commitment to access, healing, and connection, Rebekah’s work focuses on restoring relationships to identity, history, and community. In her early osteology work, she supported efforts to repatriate deceased migrants and reunite families with loved ones, ensuring families had access to records, databases, and every tool available for identification and return. As a technical expert, she has dedicated her career to creating pathways of access, ensuring cultural resources are documented, protected, and returned in ways that honor their origins. Serving as a bridge between Western archaeology and Indigenous cultural protocols, Rebekah works to reshape institutional approaches and expand access for communities historically excluded from decision-making and stewardship of their heritage.',
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title="Meet Our Founders - Renascence Project - Indigenous Culture Education"
+  description="Discover Renascence Project's mission in Indigenous culture education. Stay involved. Get Started."
+  overlayHeader
+>
+  <PageHero title="Our Team" image="GettyImages-1472932742.webp">
+    <p>We are dedicated to revitalizing Indigenous stewardship to heal ancestral lands and build a sustainable future for our communities.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="center" data-reveal>
+        <span class="eyebrow">Leadership</span>
+        <h2>Meet Our Founders</h2>
+        <hr class="rule" />
+      </div>
+
+      {
+        founders.map((f, i) => (
+          <article class:list={['founder', { 'founder--flip': i % 2 === 1 }]} data-reveal>
+            <div class="founder__photo">
+              <img class="photo" src={img(f.photo)} alt={`Portrait of ${f.name}`} loading="lazy" />
+            </div>
+            <div class="founder__body">
+              <h3>{f.name}</h3>
+              <p class="lede">{f.bio}</p>
+              <div class="founder__sections">
+                {f.sections.map((s) => (
+                  <details open>
+                    <summary>
+                      <h4>{s.title}</h4>
+                    </summary>
+                    <p set:html={s.html} />
+                  </details>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container split" data-reveal>
+      <img class="photo" src={img('people-behind.webp')} alt="The Renascence Project team" loading="lazy" />
+      <div>
+        <span class="eyebrow">Our team</span>
+        <h2>The People Behind Renascence</h2>
+        <p>
+          Our team is made up of passionate professionals with deep expertise in environmental work, archaeology, and
+          cultural resource management. We bring a collective background and deep ties to the Kumeyaay community, with
+          lived experience that shapes our values and vision.
+        </p>
+        <p>
+          Driven by a shared commitment to healing both the community and the land, we work to protect ancestral lands,
+          with a special focus on rebuilding vital wetland and waterway habitats. Through the revitalization of Indigenous
+          stewardship and cultural practices, we are dedicated to creating a positive, lasting impact for the well-being
+          of both the environment and all communities.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .founder {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .founder + .founder {
+    border-top: 1px solid var(--stone);
+  }
+  @media (min-width: 900px) {
+    .founder {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+    .founder--flip .founder__photo {
+      order: 2;
+    }
+    .founder__photo {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+  .founder__photo img {
+    aspect-ratio: 4 / 5;
+  }
+  .founder .lede {
+    font-size: 1.1rem;
+  }
+  .founder__sections {
+    border-top: 1px solid var(--stone);
+    margin-top: 1.5rem;
+  }
+  details {
+    border-bottom: 1px solid var(--stone);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary h4 {
+    margin: 0;
+  }
+  summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--sage-deep);
+    transition: transform 0.3s var(--ease);
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    color: var(--ink-soft);
+  }
+</style>

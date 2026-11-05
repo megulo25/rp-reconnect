@@ -1,0 +1,369 @@
+---
+import { nav } from '../data/nav';
+import { url, img, thumb } from '../lib/url';
+
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href?: string) => href === path;
+const groupActive = (children?: { href: string }[]) => children?.some((c) => c.href === path);
+---
+
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
+  <div class="site-header__inner container">
+    <a class="brand" href={url('/')} aria-label="Renascence Project — home">
+      <img src={thumb('ram-orion-river-final.png')} alt="" width="52" height="52" />
+      <span class="brand__text">Renascence<br />Project</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list" data-nav-list>
+        {
+          nav.map((item) =>
+            item.children ? (
+              <li class:list={['nav__item', 'has-menu', { 'is-active': groupActive(item.children) }]}>
+                <button class="nav__link nav__toggle" aria-expanded="false" type="button">
+                  {item.label}
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                </button>
+                <ul class="nav__menu">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={url(c.href)} aria-current={isActive(c.href) ? 'page' : undefined}>
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li class:list={['nav__item', { 'is-active': isActive(item.href) }]}>
+                <a class="nav__link" href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            )
+          )
+        }
+        <li class="nav__item nav__cta-mobile">
+          <a class="btn btn--primary" href={url('/newsletter-sign-up/')}>Hear From Us</a>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary header-cta" href={url('/newsletter-sign-up/')}>Hear From Us</a>
+
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" data-burger>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    background: rgba(251, 248, 242, 0.88);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid rgba(29, 39, 33, 0.07);
+    transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+    color: var(--ink);
+  }
+  .site-header.is-scrolled {
+    box-shadow: 0 8px 30px -18px rgba(0, 0, 0, 0.35);
+  }
+  .site-header.is-overlay:not(.is-scrolled):not(.is-open) {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: var(--white);
+  }
+  .site-header.is-overlay:not(.is-scrolled):not(.is-open) .brand img {
+    filter: invert(1);
+  }
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: inherit;
+    margin-right: auto;
+  }
+  .brand img {
+    width: 52px;
+    height: 52px;
+    transition: filter 0.35s var(--ease);
+  }
+  .brand__text {
+    font-family: var(--font-brand);
+    font-size: 1.05rem;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav__item {
+    position: relative;
+    margin: 0;
+  }
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: background 0.2s;
+  }
+  .nav__link:hover {
+    color: inherit;
+    background: rgba(127, 163, 131, 0.16);
+  }
+  .nav__item.is-active > .nav__link {
+    color: var(--teal-deep);
+  }
+  .site-header.is-overlay:not(.is-scrolled):not(.is-open) .nav__item.is-active > .nav__link {
+    color: var(--teal-bright);
+  }
+  .nav__toggle svg {
+    transition: transform 0.25s var(--ease);
+  }
+  .nav__menu {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    min-width: 230px;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px);
+    transition: opacity 0.2s var(--ease), transform 0.25s var(--ease), visibility 0.2s;
+  }
+  .nav__menu::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem 0 auto;
+    height: 0.75rem;
+  }
+  .nav__menu li {
+    margin: 0;
+  }
+  .nav__menu a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 9px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .nav__menu a:hover,
+  .nav__menu a[aria-current='page'] {
+    background: var(--sand);
+    color: var(--teal-deep);
+  }
+  @media (hover: hover) and (min-width: 1001px) {
+    .has-menu:hover .nav__menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+    .has-menu:hover .nav__toggle svg {
+      transform: rotate(180deg);
+    }
+  }
+  .has-menu.is-open .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  .has-menu.is-open .nav__toggle svg {
+    transform: rotate(180deg);
+  }
+  .header-cta {
+    padding: 0.7rem 1.4rem;
+  }
+  .nav__cta-mobile,
+  .burger {
+    display: none;
+  }
+
+  @media (max-width: 1000px) {
+    /* backdrop-filter would make the header the containing block for the
+       fixed-position drawer and clip it, so drop it while the menu is open. */
+    .site-header.is-open {
+      background: var(--paper);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .header-cta {
+      display: none;
+    }
+    .burger {
+      display: grid;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      place-content: center;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+    .burger span {
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.3s var(--ease), opacity 0.2s;
+    }
+    .is-open .burger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .is-open .burger span:nth-child(2) {
+      opacity: 0;
+    }
+    .is-open .burger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-y: auto;
+      padding: 1.5rem var(--gutter) 3rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.25s var(--ease), transform 0.3s var(--ease), visibility 0.25s;
+    }
+    .is-open .nav {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .nav__list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .nav__item {
+      border-bottom: 1px solid var(--stone);
+    }
+    .nav__link {
+      width: 100%;
+      justify-content: space-between;
+      padding: 1.05rem 0.25rem;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      border-radius: 0;
+    }
+    .nav__link:hover {
+      background: none;
+    }
+    .nav__menu {
+      position: static;
+      transform: none;
+      box-shadow: none;
+      background: transparent;
+      padding: 0 0 0.75rem 0.5rem;
+      display: none;
+      opacity: 1;
+      visibility: visible;
+    }
+    .has-menu.is-open .nav__menu {
+      display: block;
+      transform: none;
+    }
+    .nav__menu a {
+      font-size: 1.05rem;
+    }
+    .nav__cta-mobile {
+      display: block;
+      border: 0;
+      padding-top: 1.75rem;
+    }
+    .nav__cta-mobile .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
+
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 20);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  burger.addEventListener('click', () => {
+    const open = header.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  header.querySelectorAll<HTMLButtonElement>('.nav__toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement!;
+      const open = !item.classList.contains('is-open');
+      header.querySelectorAll('.has-menu.is-open').forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.nav__toggle')?.setAttribute('aria-expanded', 'false');
+      });
+      item.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (window.matchMedia('(max-width: 1000px)').matches) return;
+    if (!(e.target as Element).closest('.has-menu')) {
+      header.querySelectorAll('.has-menu.is-open').forEach((el) => el.classList.remove('is-open'));
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    header.querySelectorAll('.has-menu.is-open').forEach((el) => el.classList.remove('is-open'));
+    if (header.classList.contains('is-open')) burger.click();
+  });
+</script>

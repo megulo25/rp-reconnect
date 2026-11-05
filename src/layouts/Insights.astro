@@ -1,0 +1,116 @@
+---
+// Shared shell for the Insights section (dark theme + section sub-nav).
+import Base from './Base.astro';
+import { insightsNav } from '../data/nav';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  heading: string;
+  search?: boolean;
+}
+const { title, heading, search = false } = Astro.props;
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '');
+---
+
+<Base title={title}>
+  <div class="insights">
+    <div class="container">
+      <nav class="subnav" aria-label="Insights">
+        <a class="subnav__brand" href={url('/insights/all-articles/')}>I N S I G H T S</a>
+        <ul>
+          {
+            insightsNav.map((n) => (
+              <li>
+                <a href={url(n.href)} aria-current={n.href === path ? 'page' : undefined}>
+                  {n.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          search && (
+            <label class="subnav__search">
+              <span class="sr-only">Search articles</span>
+              <input type="search" placeholder="Search..." data-insights-search />
+            </label>
+          )
+        }
+      </nav>
+      <h1 class="insights__title">{heading}</h1>
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .insights {
+    background: #0d1110;
+    color: #e7ece9;
+    padding: calc(var(--header-h) + 2rem) 0 clamp(4rem, 8vw, 6rem);
+    min-height: 70vh;
+  }
+  .insights :global(a) {
+    color: var(--teal-bright);
+  }
+  .insights :global(h2),
+  .insights :global(h3) {
+    color: var(--white);
+  }
+  .subnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 3rem;
+  }
+  .subnav__brand {
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--white) !important;
+    text-decoration: none;
+    margin-right: auto;
+    font-size: 0.85rem;
+  }
+  .subnav ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .subnav li {
+    margin: 0;
+  }
+  .subnav ul a {
+    color: rgba(255, 255, 255, 0.75) !important;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .subnav ul a:hover,
+  .subnav ul a[aria-current='page'] {
+    color: var(--teal-bright) !important;
+  }
+  .subnav__search input {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    color: var(--white);
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    width: 200px;
+  }
+  .insights__title {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    letter-spacing: 0.45em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+</style>

@@ -1,0 +1,332 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { partners } from '../data/partners';
+import { url, img, thumb } from '../lib/url';
+---
+
+<Base title="Partners - Renascence Project" overlayHeader>
+  <PageHero title="Our Partners" image="D44-1.webp">
+    <p>Collaborations grounded in reciprocity, Traditional Ecological Knowledge, and long-term relationships.</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="carousel" data-carousel>
+        <div class="carousel__track" aria-roledescription="carousel" aria-label="Partner highlights">
+          {
+            partners.map((p, i) => (
+              <article
+                class="slide"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${partners.length}`}
+                id={`slide-${i}`}
+              >
+                <img class="slide__bg" src={img(p.photo)} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+                <div class="slide__inner">
+                  <a class="slide__logo" href={url('/programs/')} aria-label={`${p.name} — read more`}>
+                    <img src={img(p.logo)} alt={`${p.name} logo`} loading="lazy" />
+                  </a>
+                  <div class="slide__text">
+                    <span class="eyebrow">{p.name}</span>
+                    <h2>{p.program}</h2>
+                    <p>{p.blurb}</p>
+                    <a class="btn btn--primary" href={url('/programs/')}>Read More</a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <div class="carousel__ui">
+          <button type="button" class="carousel__arrow" data-dir="-1" aria-label="Previous partner">‹</button>
+          <div class="carousel__dots" role="tablist">
+            {
+              partners.map((p, i) => (
+                <button type="button" role="tab" aria-label={`Show ${p.name}`} aria-selected={i === 0 ? 'true' : 'false'} data-go={i} />
+              ))
+            }
+          </div>
+          <button type="button" class="carousel__arrow" data-dir="1" aria-label="Next partner">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="directory">
+    <svg class="directory__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 32c240 40 480 48 720 24s480-48 720-24v48H0z"></path>
+    </svg>
+    <div class="container">
+      <h2 class="center">Connect With Our Partners</h2>
+      <ul class="directory__grid">
+        {
+          partners.map((p) => (
+            <li class="dir-card" data-reveal>
+              <a class="dir-card__logo" href={p.website} target="_blank" rel="noopener">
+                <img src={img(p.logo)} alt={`${p.name} logo`} loading="lazy" />
+              </a>
+              <span class="dir-card__name">{p.name}</span>
+              <div class="dir-card__links">
+                {p.phone && (
+                  <a href={`tel:${p.phone.replace(/[^\d+]/g, '')}`} aria-label={`Call ${p.name}: ${p.phone}`} title={p.phone}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>
+                  </a>
+                )}
+                <a href={p.website} target="_blank" rel="noopener" aria-label={`${p.name} website`} title="Website">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8M12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4M4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16m3-8h-3a8 8 0 0 1 4.3-3.6C8.9 5.5 8.4 6.7 8.1 8M12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4m2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4m.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6m1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z" /></svg>
+                </a>
+                {p.map && (
+                  <a href={p.map} target="_blank" rel="noopener" aria-label={`${p.name} on the map`} title="Directions">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5" /></svg>
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .carousel {
+    position: relative;
+  }
+  .carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+  .slide {
+    position: relative;
+    scroll-snap-align: start;
+    min-height: 520px;
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+    color: var(--white);
+  }
+  .slide__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(16, 26, 20, 0.35), rgba(16, 26, 20, 0.85) 60%);
+  }
+  .slide__inner {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.75rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 820px) {
+    .slide__inner {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+  .slide__logo {
+    justify-self: center;
+    width: clamp(150px, 22vw, 260px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  }
+  .slide__logo img {
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .slide h2 {
+    color: var(--white);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  }
+  .slide p {
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 560px;
+  }
+  .carousel__ui {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .carousel__arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .carousel__arrow:hover {
+    background: var(--sand);
+  }
+  .carousel__dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .carousel__dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: 0;
+    background: var(--stone);
+    cursor: pointer;
+    transition: width 0.3s var(--ease), background 0.3s;
+  }
+  .carousel__dots button[aria-selected='true'] {
+    width: 28px;
+    background: var(--teal);
+  }
+
+  .directory {
+    position: relative;
+    background: var(--teal);
+    color: var(--white);
+    padding: clamp(4rem, 8vw, 6rem) 0 clamp(4rem, 8vw, 6rem);
+  }
+  .directory__wave {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: clamp(30px, 5vw, 70px);
+    color: var(--paper);
+  }
+  .directory h2 {
+    color: var(--white);
+    margin-bottom: 2.5rem;
+  }
+  .directory__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 640px) {
+    .directory__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .directory__grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+  .dir-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .dir-card__logo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    transition: transform 0.3s var(--ease);
+  }
+  .dir-card__logo:hover {
+    transform: scale(1.05);
+  }
+  .dir-card__logo img {
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .dir-card__name {
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .dir-card__links {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .dir-card__links a {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.14);
+    transition: background 0.2s;
+  }
+  .dir-card__links a:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: var(--white);
+  }
+  .dir-card__links svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.carousel__track')!;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const count = dots.length;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: 'smooth' });
+
+    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.go))));
+    root.querySelectorAll<HTMLButtonElement>('.carousel__arrow').forEach((b) =>
+      b.addEventListener('click', () => go(current() + Number(b.dataset.dir)))
+    );
+    track.addEventListener(
+      'scroll',
+      () => {
+        const i = current();
+        dots.forEach((d, j) => d.setAttribute('aria-selected', String(i === j)));
+      },
+      { passive: true }
+    );
+
+    // Auto-advance, paused while the user is interacting.
+    let paused = false;
+    root.addEventListener('pointerenter', () => (paused = true));
+    root.addEventListener('pointerleave', () => (paused = false));
+    root.addEventListener('focusin', () => (paused = true));
+    root.addEventListener('focusout', () => (paused = false));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => !paused && !document.hidden && go(current() + 1), 7000);
+    }
+  });
+</script>

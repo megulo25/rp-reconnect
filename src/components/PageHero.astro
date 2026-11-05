@@ -1,0 +1,23 @@
+---
+import { img } from '../lib/url';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  image: string;
+  position?: string;
+}
+const { title, eyebrow, image, position = 'center' } = Astro.props;
+---
+
+<section class="hero">
+  <img class="hero__media" src={img(image)} alt="" style={`object-position:${position}`} fetchpriority="high" />
+  <div>
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  <svg class="hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 48c160-30 320-40 480-28s320 50 480 52 320-26 480-44v52H0z"></path>
+  </svg>
+</section>

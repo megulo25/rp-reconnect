@@ -1,0 +1,76 @@
+---
+import Insights from '../../layouts/Insights.astro';
+import AjaxForm from '../../components/AjaxForm.astro';
+import { img } from '../../lib/url';
+---
+
+<Insights title="Submit - Renascence Project" heading="SUBMISSION GUIDELINES">
+  <div class="submit">
+    <div class="guidelines">
+      <p>Our submissions box is open year-round! Simultaneous submissions are allowed.</p>
+      <p>
+        We encourage submissions from (insert who you are looking for for submissions- anthropologists, tribal members,
+        community members, etc).
+      </p>
+      <p>We are interested in (insert type of work you are interested in receiving). Bigoted content will not be considered.</p>
+      <p>Articles: long-form exposition on (insert topics of interest), journal-style articles, blog posts, etc.</p>
+      <p>We currently cannot compensate our contributors. To offset this, we have no reading fee.</p>
+      <p>
+        Please submit your work using (email or Duosuma). Please provide a cover letter and a bio upon submission. We
+        generally take 3-6 months to reply.
+      </p>
+    </div>
+    <figure class="signal" style={`--bg:url(${img('image-11.jpg')})`}>
+      <img src={img('image-12.jpg')} alt="Smoke signal" loading="lazy" />
+      <figcaption>C L I C K the smoke signal to submit your work!</figcaption>
+    </figure>
+  </div>
+
+  <section class="question">
+    <h2>Have a Question?</h2>
+    <AjaxForm name="question" submitLabel="Have a Question?" success="Message Sent!">
+      <div class="field">
+        <label for="q-message" class="sr-only">Your question</label>
+        <textarea class="input" id="q-message" name="message" placeholder="Submit your question here." required></textarea>
+      </div>
+    </AjaxForm>
+  </section>
+</Insights>
+
+<style>
+  .submit {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .submit {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+  .guidelines p {
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .signal {
+    margin: 0;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg) center / cover;
+    text-align: center;
+  }
+  .signal img {
+    margin: 0 auto 1rem;
+    max-height: 360px;
+    border-radius: var(--radius);
+  }
+  .signal figcaption {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  .question {
+    margin-top: 4rem;
+    max-width: 640px;
+  }
+</style>

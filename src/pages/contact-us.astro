@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import AjaxForm from '../components/AjaxForm.astro';
+---
+
+<Base
+  title="Contact - Renascence Project - Empowering Indigenous Communities"
+  description="Reach out to Renascence Project for empowering indigenous communities in Southern California. Contact us."
+>
+  <section class="section contact">
+    <div class="container split split--wide-left">
+      <div data-reveal>
+        <span class="eyebrow">Contact</span>
+        <h1>Contact Us to Learn More</h1>
+        <p class="lede">
+          At Renascence, we believe that restoring our relationship with the land is a collective effort. Whether you're an
+          individual or an organization, your support plays a crucial role in our mission. Reach out to learn more about
+          how we can partner to heal the land and empower communities together.
+        </p>
+      </div>
+      <div class="contact__card" data-reveal>
+        <AjaxForm name="contact" submitLabel="Submit">
+          <div class="field">
+            <label for="c-name">Name <span class="req">(Required)</span></label>
+            <input class="input" id="c-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="c-email">Email <span class="req">(Required)</span></label>
+              <input class="input" id="c-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone <span class="req">(Required)</span></label>
+              <input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea class="input" id="c-message" name="message"></textarea>
+          </div>
+        </AjaxForm>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 6rem));
+  }
+  .contact h1 {
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+  }
+  .contact__card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: var(--shadow-lg);
+    border-top: 4px solid var(--teal);
+  }
+</style>

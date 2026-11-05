@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { thumb } from '../lib/url';
+
+const pillars = [
+  {
+    title: 'Our Mission',
+    image: 'GettyImages-545090448-min-scaled.jpg',
+    text: 'Our Mission is rooted in the belief that humans are an integral part of ecosystems and that environmental health depends on restoring this symbiotic relationship. We do this by reintroducing Traditional Ecological Knowledge (TEK), with a specific focus on vital wetland and watershed habitats. Through this work, we foster cultural access to ancestral lands and provide education rooted in Indigenous knowledge to heal both the community and the environment.',
+  },
+  {
+    title: 'Our Vision',
+    image: 'GettyImages-1154726056-min-scaled.jpg',
+    text: 'Our Vision is a future where Indigenous people and traditional philosophies lead the stewardship of their homelands, ensuring that cultural knowledge, ecological health, and community resilience are passed on for generations. We believe this work serves as a model that reflects a wider movement of positive change, inspiring other communities to reconnect with their own cultural traditions and local environments. In this way, Renascence creates ripples of positive change far beyond San Diego County.',
+  },
+  {
+    title: 'Our Values',
+    image: 'qtq80-qKnfq3.jpeg',
+    text: 'Our Values are rooted in the understanding that renascence—meaning rebirth or revival—is about the re-emergence of Kumeyaay cultural values and practices that have existed for hundreds of generations. We bring this enduring wisdom back to the forefront, recognizing that humans are a keystone species essential to the restoration of our lands and waters. Through mutual respect, partnership, and collaboration, we make this ancestral knowledge visible and active once again.',
+  },
+];
+---
+
+<Base
+  title="Our Mission - Renascence Project - Indigenous Land Rights"
+  description="Discover Renascence Project's mission, focusing on indigenous land rights and community empowerment. Get involved today."
+  overlayHeader
+>
+  <PageHero eyebrow="About Us" title="Mission | Vision | Values" image="GettyImages-1289534868-min-scaled.jpg" />
+
+  <section class="section">
+    <div class="container pillars">
+      {
+        pillars.map((p) => (
+          <article class="card pillar" data-reveal>
+            <img class="card__media" src={thumb(p.image)} alt="" loading="lazy" />
+            <div class="card__body">
+              <h2>{p.title}</h2>
+              <p>{p.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pillars {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: start;
+  }
+  .pillar h2 {
+    font-size: 2rem;
+  }
+  .pillar p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+</style>

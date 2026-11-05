@@ -1,0 +1,137 @@
+---
+import Insights from '../../layouts/Insights.astro';
+import { img, thumb } from '../../lib/url';
+
+// Resource tiles. Give a tile an `href` to make it clickable.
+type Tile = { label: string; icon: string; href?: string };
+const sun = 'pixel-art-sun-icon-png.png';
+const cloud = 'pngtree-pixel-art-white-cloud-graphic-isolated-vector-png-image_16480396-1.png';
+const can = 'image-13.jpg';
+
+const topics: { title: string; intro: string; tiles: Tile[] }[] = [
+  {
+    title: 'What is T.E.K.?',
+    intro: 'T.E.K., or traditional ecological knowledge, is a... C L I C K the suns to learn more:',
+    tiles: [
+      { label: 'Resource 1', icon: sun },
+      { label: 'Resource 2', icon: sun },
+      { label: 'Resource 3', icon: sun },
+    ],
+  },
+  {
+    title: 'Understanding CEQA',
+    intro: 'CEQA. Click the clouds to learn more:',
+    tiles: [
+      { label: 'Resource 1', icon: cloud },
+      { label: 'Resource 2', icon: cloud },
+      { label: 'Resource 3', icon: cloud },
+    ],
+  },
+  {
+    title: 'All About NAGPRA',
+    intro:
+      'NAGPRA is a federal law protecting Indigenous North American remains, objects, and cultural items. Click the watering cans to learn more:',
+    tiles: [
+      { label: 'Read the Law', icon: can },
+      { label: 'NAGPRA Comics', icon: can, href: 'https://scholar.colorado.edu/concern/books/s7526d43c' },
+      { label: 'NAGPRA: Explained by Us', icon: can },
+    ],
+  },
+];
+---
+
+<Insights title="Teachings - Renascence Project" heading="TEACHINGS">
+  <p class="intro">
+    Below we have provided supplemental information, teachings, and trainings to help cultivate the necessary knowledges
+    for anthropological inquiry, environmental conservation, and more. We periodically add more to this page, so please
+    visit frequently!
+  </p>
+
+  {
+    topics.map((t) => (
+      <section class="topic" data-reveal>
+        <h2>{t.title.toUpperCase()}</h2>
+        <p>{t.intro}</p>
+        <ul class="tiles">
+          {t.tiles.map((tile) => {
+            const Tag = tile.href ? 'a' : 'div';
+            return (
+              <li>
+                <Tag class="tile" href={tile.href} target={tile.href ? '_blank' : undefined} rel={tile.href ? 'noopener' : undefined}>
+                  <span>{tile.label.toUpperCase()}</span>
+                  <img src={thumb(tile.icon)} alt="" loading="lazy" width="120" height="120" />
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
+
+  <img class="footer-art" src={img('image-16.jpg')} alt="" loading="lazy" />
+</Insights>
+
+<style>
+  .intro {
+    max-width: 820px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 3rem;
+  }
+  .topic {
+    background: linear-gradient(135deg, rgba(47, 192, 212, 0.08), rgba(127, 163, 131, 0.06));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 2rem;
+  }
+  .topic h2 {
+    font-family: var(--font-body);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+  .topic > p {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .tiles {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .tiles li {
+    margin: 0;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    color: var(--white) !important;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    transition: background 0.25s, transform 0.25s var(--ease);
+  }
+  a.tile:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-4px);
+  }
+  .tile img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .footer-art {
+    margin: 3rem auto 0;
+    max-width: 690px;
+    width: 100%;
+  }
+</style>
