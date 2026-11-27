@@ -1,0 +1,27 @@
+---
+// Static redirect page for old URLs. GitHub Pages can't send real 301s, so
+// this sends browsers on with a meta refresh and points search engines at
+// the new URL with a canonical link.
+import { url } from '../lib/url';
+
+interface Props {
+  /** Site-relative destination, e.g. '/events/' or '/events/#month'. */
+  to: string;
+}
+const href = url(Astro.props.to);
+const canonical = new URL(href.split('#')[0], Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+  </head>
+  <body>
+    <p>This page has moved to <a href={href}>{canonical.href}</a>.</p>
+  </body>
+</html>

@@ -312,12 +312,14 @@ const subscribe = [
 
   // View switching.
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
-  tabs.forEach((t) =>
-    t.addEventListener('click', () => {
-      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-      document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.view));
-    })
-  );
+  const showView = (t: HTMLButtonElement) => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.view));
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => showView(t)));
+  // /events/#month opens the month view (the old /events/month/ URL redirects here).
+  const fromHash = tabs.find((t) => `#${t.dataset.view}` === location.hash);
+  if (fromHash) showView(fromHash);
 
   // Month view.
   const grid = document.querySelector<HTMLElement>('[data-month-grid]')!;
