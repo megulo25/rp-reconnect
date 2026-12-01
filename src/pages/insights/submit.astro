@@ -2,27 +2,36 @@
 import Insights from '../../layouts/Insights.astro';
 import AjaxForm from '../../components/AjaxForm.astro';
 import { img } from '../../lib/url';
-import { rich } from '../../lib/rich';
-import c from '../../content/insights-submit.json';
 ---
 
-<Insights title={c.seo.title} description={c.seo.description || undefined} heading={c.heading}>
+<Insights title="Submit - Renascence Project" heading="SUBMISSION GUIDELINES">
   <div class="submit">
     <div class="guidelines">
-      {c.guidelines.map((t) => <p set:html={rich(t)} />)}
+      <p>Our submissions box is open year-round! Simultaneous submissions are allowed.</p>
+      <p>
+        We encourage submissions from (insert who you are looking for for submissions- anthropologists, tribal members,
+        community members, etc).
+      </p>
+      <p>We are interested in (insert type of work you are interested in receiving). Bigoted content will not be considered.</p>
+      <p>Articles: long-form exposition on (insert topics of interest), journal-style articles, blog posts, etc.</p>
+      <p>We currently cannot compensate our contributors. To offset this, we have no reading fee.</p>
+      <p>
+        Please submit your work using (email or Duosuma). Please provide a cover letter and a bio upon submission. We
+        generally take 3-6 months to reply.
+      </p>
     </div>
-    <figure class="signal" style={`--bg:url(${img(c.signal.background)})`}>
-      <img src={img(c.signal.image)} alt="Smoke signal" loading="lazy" />
-      <figcaption>{c.signal.caption}</figcaption>
+    <figure class="signal" style={`--bg:url(${img('image-11.jpg')})`}>
+      <img src={img('image-12.jpg')} alt="Smoke signal" loading="lazy" />
+      <figcaption>C L I C K the smoke signal to submit your work!</figcaption>
     </figure>
   </div>
 
   <section class="question">
-    <h2>{c.question.title}</h2>
-    <AjaxForm name="question" submitLabel={c.question.submitLabel} success={c.question.success}>
+    <h2>Have a Question?</h2>
+    <AjaxForm name="question" submitLabel="Have a Question?" success="Message Sent!">
       <div class="field">
         <label for="q-message" class="sr-only">Your question</label>
-        <textarea class="input" id="q-message" name="message" placeholder={c.question.placeholder} required></textarea>
+        <textarea class="input" id="q-message" name="message" placeholder="Submit your question here." required></textarea>
       </div>
     </AjaxForm>
   </section>

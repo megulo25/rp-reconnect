@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import { events } from '../data/events';
 import { url } from '../lib/url';
-import c from '../content/events.json';
 
 const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start));
 const icsUrl = new URL(url('/events.ics'), Astro.site).href;
@@ -27,8 +26,8 @@ const subscribe = [
   <section class="section events">
     <div class="container">
       <header class="events__head" data-reveal>
-        <span class="eyebrow">{c.intro.eyebrow}</span>
-        <h1>{c.intro.title}</h1>
+        <span class="eyebrow">Get Involved</span>
+        <h1>Events</h1>
       </header>
 
       <div class="toolbar" role="search">
@@ -67,7 +66,7 @@ const subscribe = [
             })
           }
         </ol>
-        <p class="notice" data-empty hidden>{c.intro.emptyMessage}</p>
+        <p class="notice" data-empty hidden>There are no upcoming events.</p>
       </div>
 
       <div data-panel="month" hidden>

@@ -1,37 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {
-      "name": "site",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "port": 4321
-    },
-    {
-      "name": "site-build",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "preview",
-        "--",
-        "--port",
-        "4322"
-      ],
-      "port": 4322
-    },
-    {
-      "name": "admin",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "admin",
-        "run",
-        "dev"
-      ],
-      "port": 8787
-    }
+    { "name": "site", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4321 }
   ]
 }

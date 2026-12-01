@@ -1,25 +1,63 @@
 ---
 import Insights from '../../layouts/Insights.astro';
 import { img, thumb } from '../../lib/url';
-import { rich } from '../../lib/rich';
-import c from '../../content/insights-teachings.json';
-// Resource tiles: give a tile a link (href) to make it clickable.
+
+// Resource tiles. Give a tile an `href` to make it clickable.
+type Tile = { label: string; icon: string; href?: string };
+const sun = 'pixel-art-sun-icon-png.png';
+const cloud = 'pngtree-pixel-art-white-cloud-graphic-isolated-vector-png-image_16480396-1.png';
+const can = 'image-13.jpg';
+
+const topics: { title: string; intro: string; tiles: Tile[] }[] = [
+  {
+    title: 'What is T.E.K.?',
+    intro: 'T.E.K., or traditional ecological knowledge, is a... C L I C K the suns to learn more:',
+    tiles: [
+      { label: 'Resource 1', icon: sun },
+      { label: 'Resource 2', icon: sun },
+      { label: 'Resource 3', icon: sun },
+    ],
+  },
+  {
+    title: 'Understanding CEQA',
+    intro: 'CEQA. Click the clouds to learn more:',
+    tiles: [
+      { label: 'Resource 1', icon: cloud },
+      { label: 'Resource 2', icon: cloud },
+      { label: 'Resource 3', icon: cloud },
+    ],
+  },
+  {
+    title: 'All About NAGPRA',
+    intro:
+      'NAGPRA is a federal law protecting Indigenous North American remains, objects, and cultural items. Click the watering cans to learn more:',
+    tiles: [
+      { label: 'Read the Law', icon: can },
+      { label: 'NAGPRA Comics', icon: can, href: 'https://scholar.colorado.edu/concern/books/s7526d43c' },
+      { label: 'NAGPRA: Explained by Us', icon: can },
+    ],
+  },
+];
 ---
 
-<Insights title={c.seo.title} description={c.seo.description || undefined} heading={c.heading}>
-  <p class="intro" set:html={rich(c.intro)} />
+<Insights title="Teachings - Renascence Project" heading="TEACHINGS">
+  <p class="intro">
+    Below we have provided supplemental information, teachings, and trainings to help cultivate the necessary knowledges
+    for anthropological inquiry, environmental conservation, and more. We periodically add more to this page, so please
+    visit frequently!
+  </p>
 
   {
-    c.topics.map((t) => (
+    topics.map((t) => (
       <section class="topic" data-reveal>
         <h2>{t.title.toUpperCase()}</h2>
-        <p set:html={rich(t.intro)} />
+        <p>{t.intro}</p>
         <ul class="tiles">
           {t.tiles.map((tile) => {
             const Tag = tile.href ? 'a' : 'div';
             return (
               <li>
-                <Tag class="tile" href={tile.href || undefined} target={tile.href ? '_blank' : undefined} rel={tile.href ? 'noopener' : undefined}>
+                <Tag class="tile" href={tile.href} target={tile.href ? '_blank' : undefined} rel={tile.href ? 'noopener' : undefined}>
                   <span>{tile.label.toUpperCase()}</span>
                   <img src={thumb(tile.icon)} alt="" loading="lazy" width="120" height="120" />
                 </Tag>
@@ -31,7 +69,7 @@ import c from '../../content/insights-teachings.json';
     ))
   }
 
-  {c.footerImage && <img class="footer-art" src={img(c.footerImage)} alt="" loading="lazy" />}
+  <img class="footer-art" src={img('image-16.jpg')} alt="" loading="lazy" />
 </Insights>
 
 <style>

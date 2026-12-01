@@ -1,7 +1,6 @@
 ---
 import { nav } from '../data/nav';
 import { url, img, thumb } from '../lib/url';
-import content from '../content/site.json';
 
 interface Props {
   overlay?: boolean;
@@ -51,12 +50,12 @@ const groupActive = (children?: { href: string }[]) => children?.some((c) => c.h
           )
         }
         <li class="nav__item nav__cta-mobile">
-          <a class="btn btn--primary" href={url('/newsletter-sign-up/')}>{content.header.buttonLabel}</a>
+          <a class="btn btn--primary" href={url('/newsletter-sign-up/')}>Hear From Us</a>
         </li>
       </ul>
     </nav>
 
-    <a class="btn btn--primary header-cta" href={url('/newsletter-sign-up/')}>{content.header.buttonLabel}</a>
+    <a class="btn btn--primary header-cta" href={url('/newsletter-sign-up/')}>Hear From Us</a>
 
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" data-burger>
       <span></span><span></span><span></span>

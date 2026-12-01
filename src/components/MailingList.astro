@@ -1,17 +1,15 @@
 ---
 import AjaxForm from './AjaxForm.astro';
 import { thumb } from '../lib/url';
-import content from '../content/site.json';
-const c = content.mailingList;
 ---
 
 <section class="mailing" aria-labelledby="mailing-title">
   <div class="container mailing__inner" data-reveal>
-    <img class="mailing__img" src={thumb(c.image)} alt="Renascence Project" loading="lazy" width="360" height="360" />
+    <img class="mailing__img" src={thumb('mailing-circle.jpg')} alt="Renascence Project" loading="lazy" width="360" height="360" />
     <div class="mailing__body">
-      <span class="eyebrow">{c.eyebrow}</span>
-      <h2 id="mailing-title">{c.title}</h2>
-      <AjaxForm name="newsletter" submitLabel={c.buttonLabel} success={c.success} buttonClass="btn btn--primary">
+      <span class="eyebrow">Stay connected</span>
+      <h2 id="mailing-title">Join Our Mailing List</h2>
+      <AjaxForm name="newsletter" submitLabel="Sign Up" success="You’re on the list — thank you for joining us!" buttonClass="btn btn--primary">
         <div class="form__row form__row--2">
           <div class="field">
             <label for="ml-name" class="sr-only">Name</label>

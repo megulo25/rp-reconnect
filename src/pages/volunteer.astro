@@ -3,16 +3,27 @@ import Base from '../layouts/Base.astro';
 import AjaxForm from '../components/AjaxForm.astro';
 import Gallery from '../components/Gallery.astro';
 import { url, img, thumb } from '../lib/url';
-import { rich } from '../lib/rich';
-import c from '../content/volunteer.json';
+
+const photos = [
+  'e62966e5-e40a-4218-9e90-3a204398dd2e.jpg',
+  'aead607a-c51a-4a3f-965d-3cf59373c04e-scaled.jpg',
+  'ef105606-449f-470c-955b-0ca91fc1ad62-scaled.jpg',
+  'd4502106-a1f7-4f6c-8d1c-7ade294dd803-scaled.jpg',
+  '83e07314-3470-480c-81e8-85f4318493b7-scaled.jpg',
+  '31e4ab90-2865-4702-90e6-bfebecc2bbb8-scaled.jpg',
+  '14a924e3-8515-4b0c-90c6-c9ddaaf93eed-scaled.jpg',
+];
 ---
 
-<Base title={c.seo.title} description={c.seo.description || undefined} overlayHeader>
+<Base title="Volunteer - Renascence Project" overlayHeader>
   <section class="hero">
-    <img class="hero__media" src={img(c.hero.image)} alt="" fetchpriority="high" />
+    <img class="hero__media" src={img('qtq80-mYpjtr.jpeg')} alt="" fetchpriority="high" />
     <div>
-      <h1>{c.hero.title}</h1>
-      <p set:html={rich(c.hero.text)} />
+      <h1>We are so grateful for your interest in our mission!</h1>
+      <p>
+        There are many ways you can support our work through volunteering, monetary and non-monetary donations, or by
+        spreading the word. Every contribution brings us closer to our goal.
+      </p>
     </div>
     <svg class="hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
       <path fill="currentColor" d="M0 48c160-30 320-40 480-28s320 50 480 52 320-26 480-44v52H0z"></path>
@@ -22,27 +33,30 @@ import c from '../content/volunteer.json';
   <section class="section">
     <div class="container">
       <div class="center" data-reveal>
-        <span class="eyebrow">{c.intro.eyebrow}</span>
-        <h2>{c.intro.title}</h2>
+        <span class="eyebrow">Support us by</span>
+        <h2>Giving · Volunteering · Connecting</h2>
         <hr class="rule" />
       </div>
 
       <div class="ways">
         <article class="way" id="giving" data-reveal>
           <span class="way__num">01</span>
-          <h3>{c.giving.title}</h3>
-          <p set:html={rich(c.giving.text)} />
-          <span class="btn btn--primary" aria-disabled="true">{c.giving.buttonLabel}</span>
+          <h3>Giving</h3>
+          <p>Your donation supports the revival of cultural knowledge and care for our lands and waters.</p>
+          <span class="btn btn--primary" aria-disabled="true">Donations Opening Soon</span>
         </article>
 
         <article class="way way--wide" id="volunteering" data-reveal>
           <div class="way__text">
             <span class="way__num">02</span>
-            <h3>{c.volunteering.title}</h3>
-            <p set:html={rich(c.volunteering.text)} />
-            <img class="way__img" src={thumb(c.volunteering.image)} alt="" loading="lazy" />
+            <h3>Volunteering</h3>
+            <p>
+              With us—at events, community projects, or on-the-ground restoration work. Sign up below to get updates on
+              future opportunities and join our volunteer list.
+            </p>
+            <img class="way__img" src={thumb('qtq80-ewU6gx.jpeg')} alt="" loading="lazy" />
           </div>
-          <AjaxForm name="volunteer" submitLabel={c.volunteering.submitLabel} class="way__form">
+          <AjaxForm name="volunteer" submitLabel="Send" class="way__form">
             <div class="field">
               <label for="v-name">Your name</label>
               <input class="input" id="v-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
@@ -65,12 +79,18 @@ import c from '../content/volunteer.json';
     <div class="container">
       <div class="connect" data-reveal>
         <span class="way__num">03</span>
-        <h3>{c.connecting.title}</h3>
-        <p class="lede" set:html={rich(c.connecting.text)} />
+        <h3>Connecting</h3>
+        <p class="lede">
+          With our partner organizations— join projects with <a href="https://www.sdcanyonlands.org/volunteer" target="_blank" rel="noopener">Canyonlands</a>,
+          <a href="https://www.sandiegobirdalliance.org/joinourflock/" target="_blank" rel="noopener">San Diego Bird Alliance</a>, and
+          <a href="https://www.sdcoastkeeper.org/volunteer-opportunities/" target="_blank" rel="noopener">Coastkeepers</a>, who are
+          working to restore lands, protect wildlife, and strengthen communities. Click below to explore our partners page
+          or click on our partners above to view their volunteer opportunities!
+        </p>
       </div>
-      <Gallery images={c.connecting.photos} variant="grid" label="Volunteer photos" />
+      <Gallery images={photos} variant="grid" label="Volunteer photos" />
       <div class="center" style="margin-top:2.5rem">
-        <a class="btn btn--dark" href={url('/partners/')}>{c.connecting.buttonLabel}</a>
+        <a class="btn btn--dark" href={url('/partners/')}>Explore Our Partners</a>
       </div>
     </div>
   </section>

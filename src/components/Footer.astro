@@ -2,8 +2,6 @@
 import { nav } from '../data/nav';
 import { site } from '../config';
 import { url, img, thumb } from '../lib/url';
-import { rich } from '../lib/rich';
-import content from '../content/site.json';
 const year = new Date().getFullYear();
 ---
 
@@ -14,7 +12,10 @@ const year = new Date().getFullYear();
         <img src={thumb('ram-orion-river-final.png')} alt="" width="64" height="64" loading="lazy" />
         <span>Renascence Project</span>
       </a>
-      <p set:html={rich(content.footer.text)} />
+      <p>
+        A Kumeyaay-founded and -led ethnoecology organization reconnecting community with land and providing healing
+        through action.
+      </p>
     </div>
     {
       nav

@@ -2,11 +2,64 @@
 import Base from '../layouts/Base.astro';
 import Gallery from '../components/Gallery.astro';
 import { url, img, thumb } from '../lib/url';
-import { rich } from '../lib/rich';
-import c from '../content/home.json';
+
+const programs = [
+  {
+    n: 1,
+    title: 'Cultural Competency Trainings',
+    image: '83e07314-3470-480c-81e8-85f4318493b7-scaled.jpg',
+    intro: 'Our Cultural Competency Trainings:',
+    points: [
+      'Provide Custom Training & Technical Guidance by reintroducing Traditional Ecological Knowledge (TEK) and empowering the Kumeyaay community to lead cultural and conservation initiatives.',
+      'Embed our guidance into institutional systems, like staff onboarding and ongoing education, to create lasting systemic change.',
+      'Connect partners with trained cultural monitors to guide on-site conservation efforts, such as invasive species removal, and ensure cultural resources on ancestral lands are protected.',
+      'Equip partner organizations with the tools to build lasting and reciprocal relationships with the Kumeyaay community.',
+    ],
+  },
+  {
+    n: 2,
+    title: 'Ethnoecology and Conservation',
+    image: 'dd0c8916-e61f-44ec-a0e1-540a659a19f4-scaled.jpg',
+    intro:
+      'We work with conservation groups to bring a cultural perspective to all land stewardship and habitat restoration projects by:',
+    points: [
+      'Co-creating sustainable habitat restoration projects in partnership with land conservancy and environmental organizations.',
+      'Developing open spaces that foster community healing and cultural connection.',
+      'Designing equitable mitigation solutions with development entities that benefit communities and ecosystems alike.',
+      'Reintroducing Traditional Practices, such as Tule harvesting, to support wetland health and preserve cultural knowledge.',
+      'Empowering individuals to reconnect with their heritage through employment on native landscape restoration projects.',
+    ],
+  },
+  {
+    n: 3,
+    title: 'Education and Community Collaboration',
+    image: 'e62966e5-e40a-4218-9e90-3a204398dd2e.jpg',
+    intro:
+      'We work with museums, cultural institutions, and environmental organizations to center Kumeyaay leadership and perspectives across public programming and land-based initiatives by:',
+    points: [
+      'Supporting meaningful Indigenous youth engagement through inclusive program design and by facilitating authentic, lasting connections between youth and institutions.',
+      'Collaborating with cultural and environmental organizations to facilitate traditional practices, such as community harvesting, that strengthen cultural continuity, community health, and access to resources.',
+      'Designing sustainable, values-aligned programming that embeds Kumeyaay leadership into organizational culture, ensuring Indigenous voices remain centered for long-term, generational impact.',
+    ],
+  },
+];
+
+const workInAction = [
+  'aead607a-c51a-4a3f-965d-3cf59373c04e-scaled.jpg',
+  'dd0c8916-e61f-44ec-a0e1-540a659a19f4-scaled.jpg',
+  '6e7b8bd0-e054-4bc2-90a3-6456168cff8f-scaled.jpg',
+  'ef105606-449f-470c-955b-0ca91fc1ad62-scaled.jpg',
+  'd4502106-a1f7-4f6c-8d1c-7ade294dd803-scaled.jpg',
+  '83e07314-3470-480c-81e8-85f4318493b7-scaled.jpg',
+  '31e4ab90-2865-4702-90e6-bfebecc2bbb8-scaled.jpg',
+  '14a924e3-8515-4b0c-90c6-c9ddaaf93eed-scaled.jpg',
+  '56e9a5ba-a059-40c1-9153-82abc5de067c.jpg',
+  '53239199-8efa-4cff-b380-bf49b2a2aa40-scaled.jpg',
+  'e62966e5-e40a-4218-9e90-3a204398dd2e.jpg',
+];
 ---
 
-<Base title={c.seo.title} description={c.seo.description || undefined} overlayHeader>
+<Base title="Renascence Project - Indigenous Land Stewardship & Ethnoecology" overlayHeader>
   <section class="hero home-hero">
     <video
       class="hero__media"
@@ -15,15 +68,18 @@ import c from '../content/home.json';
       loop
       playsinline
       preload="metadata"
-      poster={img(c.hero.poster)}
+      poster={img('hero-poster.jpg')}
     >
       <source src={url('/media/torry_pines_video.mp4')} type="video/mp4" />
     </video>
     <div class="home-hero__content">
-      <span class="eyebrow">{c.hero.eyebrow}</span>
-      <h1>{c.hero.title}</h1>
-      <p set:html={rich(c.hero.text)} />
-      <a class="btn btn--primary" href={url('/volunteer/')}>{c.hero.buttonLabel}</a>
+      <span class="eyebrow">Kumeyaay-founded &amp; -led · Since 2019</span>
+      <h1>Reconnecting Community With Land And Provide Healing Through Action</h1>
+      <p>
+        Creating space for people to find purpose in place through restoration of the natural environment and healing by
+        encouraging this relationship through physical care of our watersheds and education.
+      </p>
+      <a class="btn btn--primary" href={url('/volunteer/')}>Support Our Work</a>
     </div>
     <svg class="hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
       <path fill="currentColor" d="M0 48c160-30 320-40 480-28s320 50 480 52 320-26 480-44v52H0z"></path>
@@ -33,21 +89,44 @@ import c from '../content/home.json';
   <section class="section who">
     <div class="container">
       <div class="who__head" data-reveal>
-        <span class="eyebrow">{c.who.eyebrow}</span>
-        <h2>{c.who.title}</h2>
-        <p class="lede" set:html={rich(c.who.lede)} />
+        <span class="eyebrow">Who We Are</span>
+        <h2>Healing both the community and the environment</h2>
+        <p class="lede">
+          Renascence Project is a Kumeyaay-founded and -led ethnoecology community-based organization founded in 2019 to
+          find pathways to heal both the community and the environment through collaborative methods.
+        </p>
       </div>
       <div class="split" data-reveal>
         <div>
-          {c.who.paragraphs.map((t) => <p set:html={rich(t)} />)}
+          <p>
+            We work to restore and protect ancestral lands, with a focus on vital wetland and waterway habitats, as well as
+            transform how cultural resources are cared for in San Diego County.
+          </p>
+          <p>
+            Our organization was created to fill a critical void in cultural resource management. Current practices often
+            reduce the care of cultural resources to a technical process, overlooking the living relationships between
+            people, culture, and the land.
+          </p>
         </div>
-        <img class="photo" src={thumb(c.who.image)} alt={c.who.imageAlt} loading="lazy" />
+        <img class="photo" src={thumb('linton-fam.png')} alt="Community members gathered on ancestral land" loading="lazy" />
       </div>
       <div class="who__more" data-reveal>
-        <p set:html={rich(c.who.morePrefix)} />
-        <blockquote set:html={rich(c.who.quote)} />
-        <p set:html={rich(c.who.moreSuffix)} />
-        <a class="btn btn--dark" href={url('/our-mission/')}>{c.who.buttonLabel}</a>
+        <p>
+          This approach, stemming from colonization and Western land management, has contributed to environmental
+          degradation, including the decline of our local waterways and wetlands. It has also led to a loss of the cultural
+          practices and land stewardship practices that sustained these lands for hundreds of generations.
+        </p>
+        <blockquote>
+          Renascence works to fill this gap through holistic care for the land, honoring the spiritual, cultural, and
+          ecological dimensions of each place.
+        </blockquote>
+        <p>
+          We partner with environmental organizations, conservation groups, and cultural institutions to build long-term
+          relationships grounded in Traditional Ecological Knowledge (TEK) and mutual respect. By bringing the cultural
+          element back into conservation, we help others recognize that humans and nature are not separate but deeply
+          interconnected.
+        </p>
+        <a class="btn btn--dark" href={url('/our-mission/')}>Our Mission</a>
       </div>
     </div>
   </section>
@@ -55,22 +134,22 @@ import c from '../content/home.json';
   <section class="section section--sand">
     <div class="container">
       <div class="center" data-reveal>
-        <span class="eyebrow">{c.programs.eyebrow}</span>
-        <h2>{c.programs.title}</h2>
+        <span class="eyebrow">What we do</span>
+        <h2>Our Programs</h2>
         <hr class="rule" />
       </div>
       <div class="programs">
         {
-          c.programs.items.map((p, i) => (
+          programs.map((p) => (
             <article class="card program" data-reveal>
               <img class="card__media" src={thumb(p.image)} alt="" loading="lazy" />
               <div class="card__body">
-                <span class="program__num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="program__num">0{p.n}</span>
                 <h3>{p.title}</h3>
-                <p set:html={rich(p.intro)} />
+                <p>{p.intro}</p>
                 <ul>
                   {p.points.map((pt) => (
-                    <li set:html={rich(pt)} />
+                    <li>{pt}</li>
                   ))}
                 </ul>
               </div>
@@ -79,7 +158,7 @@ import c from '../content/home.json';
         }
       </div>
       <div class="center" style="margin-top:3rem">
-        <a class="btn btn--dark" href={url('/programs/')}>{c.programs.buttonLabel}</a>
+        <a class="btn btn--dark" href={url('/programs/')}>Explore Our Programs</a>
       </div>
     </div>
   </section>
@@ -88,20 +167,24 @@ import c from '../content/home.json';
     <div class="container">
       <div class="work__head" data-reveal>
         <div>
-          <span class="eyebrow">{c.work.eyebrow}</span>
-          <h2>{c.work.title}</h2>
+          <span class="eyebrow">In the field</span>
+          <h2>Our Work in Action</h2>
         </div>
       </div>
-      <Gallery images={c.work.images} label={c.work.title} />
+      <Gallery images={workInAction} label="Our work in action" />
     </div>
   </section>
 
   <section class="section join">
     <div class="narrow center" data-reveal>
-      <span class="eyebrow">{c.join.eyebrow}</span>
-      <h2>{c.join.title}</h2>
-      <p class="lede" set:html={rich(c.join.text)} />
-      <a class="btn btn--primary" href={url('/volunteer/')}>{c.join.buttonLabel}</a>
+      <span class="eyebrow">Get involved</span>
+      <h2>Join Us in Our Mission</h2>
+      <p class="lede">
+        Your contribution helps Renascence continue our work to restore cultural connections and rebuild vital habitats.
+        With your support, we can further our impact and bring Kumeyaay Community stewardship practices to the
+        conservation of our local watersheds and their environments.
+      </p>
+      <a class="btn btn--primary" href={url('/volunteer/')}>Donations Opening Soon</a>
     </div>
   </section>
 </Base>

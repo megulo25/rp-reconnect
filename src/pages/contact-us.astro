@@ -1,20 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import AjaxForm from '../components/AjaxForm.astro';
-import { rich } from '../lib/rich';
-import c from '../content/contact-us.json';
 ---
 
-<Base title={c.seo.title} description={c.seo.description || undefined}>
+<Base
+  title="Contact - Renascence Project - Empowering Indigenous Communities"
+  description="Reach out to Renascence Project for empowering indigenous communities in Southern California. Contact us."
+>
   <section class="section contact">
     <div class="container split split--wide-left">
       <div data-reveal>
-        <span class="eyebrow">{c.eyebrow}</span>
-        <h1>{c.title}</h1>
-        <p class="lede" set:html={rich(c.text)} />
+        <span class="eyebrow">Contact</span>
+        <h1>Contact Us to Learn More</h1>
+        <p class="lede">
+          At Renascence, we believe that restoring our relationship with the land is a collective effort. Whether you're an
+          individual or an organization, your support plays a crucial role in our mission. Reach out to learn more about
+          how we can partner to heal the land and empower communities together.
+        </p>
       </div>
       <div class="contact__card" data-reveal>
-        <AjaxForm name="contact" submitLabel={c.submitLabel}>
+        <AjaxForm name="contact" submitLabel="Submit">
           <div class="field">
             <label for="c-name">Name <span class="req">(Required)</span></label>
             <input class="input" id="c-name" name="name" type="text" autocomplete="name" required />
