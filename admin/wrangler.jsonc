@@ -15,8 +15,7 @@
     {
       "binding": "DB",
       "database_name": "rp-admin",
-      // Replace with the id printed by: npx wrangler d1 create rp-admin
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "cba351a3-01f4-4fc6-8cf1-342e0ea04b81",
       "migrations_dir": "migrations"
     }
   ],

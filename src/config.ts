@@ -12,7 +12,7 @@ export const site = {
 // Where the admin (see admin/README.md) is deployed, e.g.
 // 'https://rp-admin.<your-subdomain>.workers.dev'. /admin/ on the site
 // forwards there. Leave empty until the admin is deployed.
-export const adminUrl = '';
+export const adminUrl = 'https://rp-admin.meguloabebe.workers.dev';
 
 // GitHub Pages only serves static files, so forms post to a hosted form
 // service. Create a free form at https://formspree.io (or any service that
