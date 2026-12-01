@@ -705,3 +705,10 @@ td .row-tools {
 .list__items {
   grid-template-columns: minmax(0, 1fr);
 }
+
+.mt-sm {
+  margin-top: 0.5rem;
+}
+.page-head .row-tools {
+  gap: 0.5rem;
+}

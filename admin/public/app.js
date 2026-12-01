@@ -678,7 +678,10 @@ function drawEditor(message) {
   render(
     h('div', { class: 'page-head' },
       h('div', {}, h('a', { href: '#/pages', class: 'small' }, '← All pages'), h('h1', {}, ed.page.title)),
-      h('a', { class: 'btn', href: state.siteUrl + ed.page.url, target: '_blank', rel: 'noopener' }, 'View live page ↗')
+      h('div', { class: 'row-tools' },
+        h('a', { class: 'btn', href: `#/activity?page=${encodeURIComponent(ed.page.id)}` }, 'History'),
+        h('a', { class: 'btn', href: state.siteUrl + ed.page.url, target: '_blank', rel: 'noopener' }, 'View live page ↗')
+      )
     ),
     h('div', { 'data-message': '' }, message || null),
     ...sections,
@@ -854,6 +857,7 @@ const ACTIONS = {
   login_failed: 'Failed sign-in',
   logout: 'Signed out',
   content_updated: 'Edited a page',
+  content_reverted: 'Reverted a change',
   account_activated: 'Set up their account',
   password_reset: 'Reset their password',
   password_changed: 'Changed their password',
@@ -880,60 +884,137 @@ const prettyPath = (p) =>
     .map((k) => (/^\d+$/.test(k) ? `#${Number(k) + 1}` : humanize(k)))
     .join(' › ');
 
-function logItem(it) {
+function changeList(changes, more, fromLabel = null) {
+  return h('ul', { class: 'log-changes' },
+    (changes || []).map((c) =>
+      h('li', {}, h('div', { class: 'muted small' }, prettyPath(c.path)), h('del', {}, c.from), ' → ', h('ins', {}, c.to))
+    ),
+    more ? h('li', { class: 'muted' }, `…and ${more} more`) : null
+  );
+}
+
+const isPageChange = (it) => it.action === 'content_updated' || it.action === 'content_reverted';
+
+async function openRevert(it, onDone) {
+  const body = h('div', { class: 'modal__body' }, h('p', { class: 'muted' }, 'Checking what would change…'));
+  const dlg = h('dialog', { 'aria-label': 'Revert this change' },
+    h('div', { class: 'modal__head' }, h('h2', {}, 'Revert this change?'), h('button', { type: 'button', class: 'btn', onclick: () => dlg.close() }, 'Cancel')),
+    body
+  );
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg);
+  dlg.showModal();
+  let plan;
+  try {
+    plan = await api('GET', `/activity/${it.id}/revert`);
+  } catch (e) {
+    return body.replaceChildren(errorBox(e.message));
+  }
+  const who = plan.by || 'someone';
+  if (!plan.changes.length) {
+    return body.replaceChildren(
+      h('div', { class: 'notice notice--info' },
+        plan.conflicts.length && !plan.alreadyReverted
+          ? `Everything ${who} changed here has been edited again since, so there's nothing left to revert. Edit the ${plan.page.title} page directly instead.`
+          : 'This change has already been undone.')
+    );
+  }
+  const err = h('div');
+  const go = h('button', { type: 'button', class: 'btn btn--primary' }, 'Revert & publish');
+  go.addEventListener('click', async () => {
+    go.disabled = true;
+    go.textContent = 'Reverting…';
+    try {
+      const res = await api('POST', `/activity/${it.id}/revert`, { sha: plan.sha });
+      dlg.close();
+      toast(res.commit.url ? 'Reverted. The live site updates in about two minutes.' : 'Reverted.');
+      onDone();
+    } catch (e) {
+      err.replaceChildren(errorBox(e.message));
+      go.disabled = false;
+      go.textContent = 'Revert & publish';
+    }
+  });
+  body.replaceChildren(...[
+    h('p', {}, `This puts back what the ${plan.page.title} page said before ${who}'s change on ${fmtDate(plan.at)}. It's saved as a new change, so it can be reverted too.`),
+    h('h3', { class: 'small' }, 'What will change on the page now'),
+    changeList(plan.changes),
+    plan.conflicts.length
+      ? h('div', { class: 'notice notice--info mt' },
+          h('strong', {}, 'Left as they are: '),
+          plan.conflicts.map(prettyPath).join('; '),
+          '. These were edited again after this change, so reverting them would undo someone’s later work.')
+      : null,
+    err,
+    h('div', { class: 'savebar__btns mt' }, go)
+  ].filter(Boolean));
+}
+
+function logItem(it, refresh) {
   const d = it.details || {};
   const parts = [];
-  if (it.action === 'content_updated') {
+  if (isPageChange(it)) {
     const n = (d.changes?.length || 0) + (d.moreChanges || 0);
+    if (it.action === 'content_reverted' && d.revertOfUser)
+      parts.push(h('div', { class: 'small' }, `Undid ${d.revertOfUser}'s change from ${fmtDate(d.revertOfAt)}`));
     parts.push(
       h('details', {},
         h('summary', {}, `${n} change${n === 1 ? '' : 's'}${d.images?.length ? `, ${d.images.length} new image${d.images.length === 1 ? '' : 's'}` : ''}`),
-        h('ul', { class: 'log-changes' },
-          (d.changes || []).map((c) =>
-            h('li', {}, h('div', { class: 'muted small' }, prettyPath(c.path)), h('del', {}, c.from), ' → ', h('ins', {}, c.to))
-          ),
-          d.moreChanges ? h('li', { class: 'muted' }, `…and ${d.moreChanges} more`) : null
-        ),
+        changeList(d.changes, d.moreChanges),
+        d.skipped?.length ? h('p', { class: 'small muted' }, `Left alone (edited again later): ${d.skipped.map(prettyPath).join('; ')}`) : null,
         d.commitUrl ? h('p', { class: 'small' }, h('a', { href: d.commitUrl, target: '_blank', rel: 'noopener' }, 'View on GitHub ↗')) : null
+      )
+    );
+    parts.push(
+      h('div', { class: 'row-tools mt-sm' },
+        it.revertedBy
+          ? h('span', { class: 'badge' }, 'Reverted')
+          : h('button', { type: 'button', class: 'btn btn--sm', onclick: () => openRevert(it, refresh) }, 'Revert this change'),
+        d.page ? h('a', { class: 'btn btn--sm', href: `#/activity?page=${encodeURIComponent(d.page)}` }, 'Page history') : null
       )
     );
   }
   if (it.action === 'login_failed' && d.reason) parts.push(h('div', { class: 'small muted' }, `Reason: ${d.reason}`));
   if (it.action === 'user_renamed') parts.push(h('div', { class: 'small muted' }, `${d.from || '—'} → ${d.to || '—'}`));
+  const net = [it.ip, browserName(it.userAgent)].filter(Boolean).join(' · ');
   return h('li', { class: 'log-item' },
     h('div', { class: 'log-item__top' },
       h('span', { class: 'log-item__what' }, ACTIONS[it.action] || it.action),
       it.target && it.target !== it.userEmail ? h('span', {}, it.target) : null,
       h('span', { class: 'muted small' }, `${it.userEmail || 'unknown'} · ${fmtDate(it.at)}`)
     ),
-    h('div', { class: 'muted small' }, [it.ip, browserName(it.userAgent)].filter(Boolean).join(' · ')),
+    net ? h('div', { class: 'muted small' }, net) : null,
     parts
   );
 }
 
 async function viewActivity(params) {
-  if (state.me.role !== 'superuser') return render(errorBox('Only the site owner can see the activity log.'));
+  const owner = state.me.role === 'superuser';
   const user = params.get('user') || '';
   const action = params.get('action') || '';
-  const q = new URLSearchParams({ ...(user && { user }), ...(action && { action }) });
+  const page = params.get('page') || '';
+  const filters = { ...(user && { user }), ...(action && { action }), ...(page && { page }) };
+  const q = new URLSearchParams(filters);
   const first = await api('GET', `/activity?${q}`);
-  const list = h('ul', { class: 'plain-list' }, first.items.map(logItem));
+  const refresh = () => viewActivity(params);
+  const list = h('ul', { class: 'plain-list' }, first.items.map((it) => logItem(it, refresh)));
   const more = h('button', { type: 'button', class: 'btn', hidden: !first.more });
   more.textContent = 'Load older';
   let last = first.items.at(-1)?.id;
   more.addEventListener('click', async () => {
     more.disabled = true;
     const next = await api('GET', `/activity?${q}&before=${last}`);
-    list.append(...next.items.map(logItem));
+    list.append(...next.items.map((it) => logItem(it, refresh)));
     last = next.items.at(-1)?.id;
     more.hidden = !next.more;
     more.disabled = false;
   });
   const go = (k, v) => {
-    const p = new URLSearchParams({ ...(user && { user }), ...(action && { action }) });
+    const p = new URLSearchParams(filters);
     v ? p.set(k, v) : p.delete(k);
     location.hash = `#/activity${p.size ? `?${p}` : ''}`;
   };
+  const pages = await loadPages();
   const userSel = h('select', { id: 'f-user', onchange: (e) => go('user', e.target.value) },
     h('option', { value: '' }, 'Everyone'),
     first.people.map((p) => h('option', { value: p, selected: p === user }, p))
@@ -942,10 +1023,23 @@ async function viewActivity(params) {
     h('option', { value: '' }, 'All activity'),
     Object.entries(ACTIONS).map(([k, v]) => h('option', { value: k, selected: k === action }, v))
   );
+  const pageSel = h('select', { id: 'f-page', onchange: (e) => go('page', e.target.value) },
+    h('option', { value: '' }, 'All pages'),
+    pages.map((p) => h('option', { value: p.id, selected: p.id === page }, p.title))
+  );
   render(
-    h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Activity log'), h('p', { class: 'muted' }, 'Every sign-in, edit and account change in the admin. Only you can see this page.'))),
+    h('div', { class: 'page-head' },
+      h('div', {},
+        h('h1', {}, 'Activity log'),
+        h('p', { class: 'muted' },
+          owner
+            ? 'Every sign-in, edit and account change in the admin. Admins can see this log too, but only you see IP addresses and browsers.'
+            : 'Who changed what, and when. Use “Revert this change” to undo an edit.')
+      )
+    ),
     h('div', { class: 'card' },
       h('div', { class: 'filters' },
+        h('div', { class: 'field' }, h('label', { for: 'f-page' }, 'Page'), pageSel),
         h('div', { class: 'field' }, h('label', { for: 'f-user' }, 'Person'), userSel),
         h('div', { class: 'field' }, h('label', { for: 'f-action' }, 'Type'), actionSel)
       ),

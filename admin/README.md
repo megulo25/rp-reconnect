@@ -14,10 +14,19 @@ A small password-protected admin for editing the website's text and images. It r
 | | Owner (`SUPERUSER_EMAIL`) | Admin |
 | --- | --- | --- |
 | Edit text and images on every page | ✓ | ✓ |
+| See the activity log and revert changes | ✓ | ✓ |
+| See IP addresses and browsers in the log | ✓ | — |
 | Add, turn off, delete admins; make sign-in links | ✓ | — |
-| See the activity log | ✓ | — |
 
-The activity log records sign-ins (including failed ones), sign-outs, password changes, account changes, and every page edit. For edits it shows the before and after text, any new images, and a link to the commit. Each entry also has the IP address and browser.
+The activity log records sign-ins (including failed ones), sign-outs, password changes, account changes, and every page edit and revert. For edits it shows the before and after text, any new images, and a link to the commit. Filter it by page, person or type; each page's editor also has a **History** button.
+
+## Reverting a change
+
+Every page edit in the log has a **Revert this change** button. It shows exactly what will change before anything is saved, then publishes like a normal save.
+
+- It undoes only that one edit. If someone has edited the same field again since, that field is left as it is and listed as skipped, so a revert never wipes out later work.
+- A revert is itself a new entry in the log, so it can be reverted too. The original entry is marked **Reverted**.
+- Uploaded images stay in the repo after a revert; only the page goes back to the earlier image.
 
 There is no email sending. When the owner adds an admin, the admin shows a one-time link that the owner sends to that person. The person uses it to choose a password; the link expires after 7 days. Password resets work the same way (link valid 24 hours).
 

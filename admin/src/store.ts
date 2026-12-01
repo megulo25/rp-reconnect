@@ -15,6 +15,8 @@ export interface CommitResult {
 export interface Store {
   readText(path: string): Promise<{ text: string; sha: string }>;
   readRaw(path: string): Promise<Response | null>;
+  /** The file's text just before and just after the given save. */
+  readSaveVersions(path: string, sha: string): Promise<{ before: string; after: string }>;
   listImages(): Promise<string[]>;
   /** Writes all files at once. Fails with 409 if `expect.path` no longer has `expect.sha`. */
   commit(files: FileChange[], message: string, expect: { path: string; sha: string }): Promise<CommitResult>;
@@ -68,6 +70,16 @@ class GitHubStore implements Store {
       `/contents/${encodeURI(path)}?ref=${encodeURIComponent(this.branch)}`
     );
     return { text: b64ToText(data.content), sha: data.sha };
+  }
+
+  async readSaveVersions(path: string, sha: string) {
+    const commit = await this.ghJson<{ parents: { sha: string }[] }>(`/commits/${encodeURIComponent(sha)}`);
+    const parent = commit.parents[0]?.sha;
+    if (!parent) throw new HttpError(400, 'That change has no earlier version to go back to.');
+    const at = (ref: string) =>
+      this.ghJson<{ content: string }>(`/contents/${encodeURI(path)}?ref=${ref}`).then((d) => b64ToText(d.content));
+    const [before, after] = await Promise.all([at(parent), at(sha)]);
+    return { before, after };
   }
 
   async readRaw(path: string) {
@@ -140,6 +152,14 @@ class LocalStore implements Store {
     return { text: b64ToText(row.content), sha: await sha256Hex(row.content) };
   }
 
+  async readSaveVersions(path: string, sha: string) {
+    const row = await this.env.DB.prepare('SELECT before, after FROM local_history WHERE commit_sha = ? AND path = ?')
+      .bind(sha, path)
+      .first<{ before: string | null; after: string }>();
+    if (!row?.before) throw new HttpError(404, 'The earlier version of that change isn’t available.');
+    return { before: b64ToText(row.before), after: b64ToText(row.after) };
+  }
+
   async readRaw(path: string) {
     const row = await this.env.DB.prepare('SELECT content FROM local_files WHERE path = ?').bind(path).first<{ content: string | null }>();
     return row?.content ? new Response(b64ToBytes(row.content)) : null;
@@ -153,14 +173,19 @@ class LocalStore implements Store {
   async commit(files: FileChange[], _message: string, expect: { path: string; sha: string }) {
     const { sha } = await this.readText(expect.path);
     if (sha !== expect.sha) throw new HttpError(409, CONFLICT);
-    await this.env.DB.batch(
-      files.map((f) =>
-        this.env.DB.prepare(
+    const commitSha = `local-${Date.now()}-${crypto.randomUUID().slice(0, 6)}`;
+    const db = this.env.DB;
+    await db.batch(
+      files.flatMap((f) => [
+        db.prepare(
+          'INSERT INTO local_history (commit_sha, path, before, after) VALUES (?, ?, (SELECT content FROM local_files WHERE path = ?), ?)'
+        ).bind(commitSha, f.path, f.path, f.contentB64),
+        db.prepare(
           'INSERT INTO local_files (path, content, updated_at) VALUES (?, ?, ?) ON CONFLICT(path) DO UPDATE SET content = excluded.content, updated_at = excluded.updated_at'
-        ).bind(f.path, f.contentB64, now())
-      )
+        ).bind(f.path, f.contentB64, now()),
+      ])
     );
-    return { sha: `local-${Date.now()}`, url: null };
+    return { sha: commitSha, url: null };
   }
 
   async deployStatus() {

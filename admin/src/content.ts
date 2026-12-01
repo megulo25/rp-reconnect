@@ -161,3 +161,38 @@ export const slugify = (name: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 40) || 'image';
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const isObj = (v: unknown): v is Record<string, Json> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * Undoes one save (`before` → `after`) on top of the page as it is now.
+ * Fields that were changed again since that save are left alone and
+ * reported as conflicts, so a revert never wipes out later edits.
+ */
+export function undoEdit(before: Json, after: Json, current: Json, path = ''): { result: Json; conflicts: string[] } {
+  if (same(before, after) || same(current, before)) return { result: current, conflicts: [] };
+  if (same(current, after)) return { result: before, conflicts: [] };
+  const conflicts: string[] = [];
+  if (isObj(before) && isObj(after) && isObj(current)) {
+    const keys = Object.keys(current);
+    if (same(Object.keys(before).sort(), [...keys].sort()) && same(Object.keys(after).sort(), [...keys].sort())) {
+      const result: Record<string, Json> = {};
+      for (const k of keys) {
+        const r = undoEdit(before[k], after[k], current[k], path ? `${path}.${k}` : k);
+        result[k] = r.result;
+        conflicts.push(...r.conflicts);
+      }
+      return { result, conflicts };
+    }
+  }
+  if (Array.isArray(before) && Array.isArray(after) && Array.isArray(current) && before.length === after.length && after.length === current.length) {
+    const result = current.map((c, i) => {
+      const r = undoEdit(before[i], after[i], c, `${path}.${i}`);
+      conflicts.push(...r.conflicts);
+      return r.result;
+    });
+    return { result, conflicts };
+  }
+  return { result: current, conflicts: [path || '(whole page)'] };
+}

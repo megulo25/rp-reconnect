@@ -14,15 +14,15 @@ import {
   INVITE_MS,
   RESET_MS,
 } from './auth';
-import { PAGES, collectStrings, diff, findPage, replaceStrings, slugify, sniffImage, validateShape } from './content';
+import { PAGES, collectStrings, diff, findPage, replaceStrings, slugify, sniffImage, undoEdit, validateShape } from './content';
 import { makeStore } from './store';
 import { Env, HttpError, User, json, normEmail, now, readJson, textToB64, validEmail } from './util';
 
 type Ctx = { env: Env; req: Request; url: URL; user: User | null; tokenHash: string | null };
 
-async function log(ctx: Ctx, action: string, target: string | null, details?: unknown, who?: { id: number | null; email: string }) {
+async function log(ctx: Ctx, action: string, target: string | null, details?: unknown, who?: { id: number | null; email: string }): Promise<number> {
   const actor = who ?? (ctx.user ? { id: ctx.user.id, email: ctx.user.email } : { id: null, email: '' });
-  await ctx.env.DB.prepare(
+  const res = await ctx.env.DB.prepare(
     'INSERT INTO activity (user_id, user_email, action, target, details, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?)'
   )
     .bind(
@@ -35,6 +35,7 @@ async function log(ctx: Ctx, action: string, target: string | null, details?: un
       (ctx.req.headers.get('user-agent') || '').slice(0, 300)
     )
     .run();
+  return Number(res.meta.last_row_id);
 }
 
 function requireUser(ctx: Ctx): User {
@@ -316,7 +317,8 @@ async function deleteUser(ctx: Ctx, id: string) {
 // ---------------------------------------------------------------- activity (superuser only)
 
 async function listActivity(ctx: Ctx) {
-  requireSuperuser(ctx);
+  const viewer = requireUser(ctx);
+  const owner = viewer.role === 'superuser';
   const p = ctx.url.searchParams;
   const where: string[] = [];
   const args: unknown[] = [];
@@ -332,18 +334,91 @@ async function listActivity(ctx: Ctx) {
     where.push('action = ?');
     args.push(p.get('action'));
   }
+  if (p.get('page')) {
+    where.push("json_extract(details, '$.page') = ?");
+    args.push(p.get('page'));
+  }
   const limit = Math.min(Number(p.get('limit')) || 50, 200);
   const { results } = await ctx.env.DB.prepare(
-    `SELECT id, at, user_email AS userEmail, action, target, details, ip, user_agent AS userAgent FROM activity
+    `SELECT id, at, user_email AS userEmail, action, target, details, ip, user_agent AS userAgent, reverted_by AS revertedBy FROM activity
      ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY id DESC LIMIT ?`
   )
     .bind(...args, limit + 1)
     .all<any>();
-  const items = results.slice(0, limit).map((r) => ({ ...r, details: r.details ? JSON.parse(r.details) : null }));
+  // IP addresses and browsers are only shown to the owner.
+  const items = results
+    .slice(0, limit)
+    .map((r) => ({ ...r, details: r.details ? JSON.parse(r.details) : null, ...(owner ? {} : { ip: null, userAgent: null }) }));
   const { results: people } = await ctx.env.DB.prepare(
     "SELECT DISTINCT user_email AS email FROM activity WHERE user_email != '' ORDER BY user_email"
   ).all<{ email: string }>();
   return json({ items, more: results.length > limit, people: people.map((p) => p.email) });
+}
+
+// ---------------------------------------------------------------- revert (any signed-in user)
+
+async function planRevert(ctx: Ctx, id: string) {
+  requireUser(ctx);
+  const entry = await ctx.env.DB.prepare('SELECT * FROM activity WHERE id = ?').bind(Number(id)).first<any>();
+  if (!entry || !['content_updated', 'content_reverted'].includes(entry.action)) throw new HttpError(404, 'That entry isn’t a page change.');
+  const details = JSON.parse(entry.details || '{}');
+  if (!details.commit) throw new HttpError(400, 'That change can’t be reverted.');
+  const page = findPage(details.page);
+  const store = makeStore(ctx.env);
+  const [versions, current] = await Promise.all([store.readSaveVersions(page.path, details.commit), store.readText(page.path)]);
+  const now = JSON.parse(current.text);
+  const { result, conflicts } = undoEdit(JSON.parse(versions.before), JSON.parse(versions.after), now);
+  validateShape(now, result, page);
+  return { entry, details, page, store, current, now, result, conflicts, changes: diff(now, result) };
+}
+
+async function previewRevert(ctx: Ctx, id: string) {
+  const plan = await planRevert(ctx, id);
+  return json({
+    page: { id: plan.page.id, title: plan.page.title },
+    by: plan.entry.user_email,
+    at: plan.entry.at,
+    changes: plan.changes,
+    conflicts: plan.conflicts,
+    alreadyReverted: !!plan.entry.reverted_by,
+    sha: plan.current.sha,
+  });
+}
+
+async function applyRevert(ctx: Ctx, id: string) {
+  const user = requireUser(ctx);
+  const body = await readJson(ctx.req);
+  const plan = await planRevert(ctx, id);
+  if (body.sha !== plan.current.sha) throw new HttpError(409, 'The page changed after you opened this. Close it and try again.');
+  if (!plan.changes.length) {
+    throw new HttpError(
+      400,
+      plan.conflicts.length && !plan.entry.reverted_by
+        ? 'Everything in that change has been edited again since, so there’s nothing left to revert. Edit the page directly instead.'
+        : 'That change has already been undone.'
+    );
+  }
+  const text = JSON.stringify(plan.result, null, 2) + '\n';
+  const who = user.name || user.email.split('@')[0];
+  const when = new Date(plan.entry.at).toISOString().slice(0, 16).replace('T', ' ');
+  const commit = await plan.store.commit(
+    [{ path: plan.page.path, contentB64: textToB64(text) }],
+    `Revert ${plan.page.title} change by ${plan.entry.user_email.split('@')[0]} from ${when} UTC (site admin: ${who})`,
+    { path: plan.page.path, sha: plan.current.sha }
+  );
+  const logId = await log(ctx, 'content_reverted', plan.page.title, {
+    page: plan.page.id,
+    revertOf: plan.entry.id,
+    revertOfUser: plan.entry.user_email,
+    revertOfAt: plan.entry.at,
+    changes: plan.changes.slice(0, 100),
+    moreChanges: Math.max(0, plan.changes.length - 100),
+    skipped: plan.conflicts,
+    commit: commit.sha,
+    commitUrl: commit.url,
+  });
+  await ctx.env.DB.prepare('UPDATE activity SET reverted_by = ? WHERE id = ?').bind(logId, plan.entry.id).run();
+  return json({ ok: true, commit, changes: plan.changes.length, skipped: plan.conflicts });
 }
 
 // ---------------------------------------------------------------- router
@@ -366,6 +441,8 @@ const routes: [string, RegExp, (ctx: Ctx, ...params: string[]) => Promise<Respon
   ['POST', /^\/api\/users\/(\d+)\/link$/, userLink],
   ['DELETE', /^\/api\/users\/(\d+)$/, deleteUser],
   ['GET', /^\/api\/activity$/, listActivity],
+  ['GET', /^\/api\/activity\/(\d+)\/revert$/, previewRevert],
+  ['POST', /^\/api\/activity\/(\d+)\/revert$/, applyRevert],
 ];
 
 function securityHeaders(res: Response, env: Env): Response {
