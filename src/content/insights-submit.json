@@ -1,0 +1,26 @@
+{
+  "seo": {
+    "title": "Submit - Renascence Project",
+    "description": ""
+  },
+  "heading": "SUBMISSION GUIDELINES",
+  "guidelines": [
+    "Our submissions box is open year-round! Simultaneous submissions are allowed.",
+    "We encourage submissions from (insert who you are looking for for submissions- anthropologists, tribal members, community members, etc).",
+    "We are interested in (insert type of work you are interested in receiving). Bigoted content will not be considered.",
+    "Articles: long-form exposition on (insert topics of interest), journal-style articles, blog posts, etc.",
+    "We currently cannot compensate our contributors. To offset this, we have no reading fee.",
+    "Please submit your work using (email or Duosuma). Please provide a cover letter and a bio upon submission. We generally take 3-6 months to reply."
+  ],
+  "signal": {
+    "background": "image-11.jpg",
+    "image": "image-12.jpg",
+    "caption": "C L I C K the smoke signal to submit your work!"
+  },
+  "question": {
+    "title": "Have a Question?",
+    "placeholder": "Submit your question here.",
+    "submitLabel": "Have a Question?",
+    "success": "Message Sent!"
+  }
+}

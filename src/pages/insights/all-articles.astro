@@ -1,99 +1,77 @@
 ---
 import Insights from '../../layouts/Insights.astro';
 import { img, thumb } from '../../lib/url';
+import { rich } from '../../lib/rich';
+import c from '../../content/insights-articles.json';
+
+const searchText = (...parts: string[]) => parts.join(' ').toLowerCase();
 ---
 
-<Insights title="All Articles - Renascence Project" heading="ALL / ARTICLES" search>
-  <h2 class="label">Our Articles</h2>
+<Insights title={c.seo.title} description={c.seo.description || undefined} heading={c.heading} search>
+  <h2 class="label">{c.ourArticlesLabel}</h2>
   <div class="articles" data-articles>
-    <article class="article-card" data-text="restoring a people to mission bay revitalizing historic kumeyaay land rebekah loveless brandon linton wetland de anza">
-      <button type="button" class="article-card__btn" data-open="mission-bay">
-        <img src={thumb('KF-sunrise-RL.jpg')} alt="" loading="lazy" />
-        <div class="article-card__body">
-          <h3>Restoring a People to Mission Bay, Revitalizing Historic Kumeyaay Land</h3>
-          <p class="byline">◼ Rebekah Loveless &amp; Brandon Linton, ’Lipay (Kumeyaay)/Cupa</p>
-          <p>
-            San Diego’s indigenous people, the Kumeyaay, inhabited the Mission Bay area for years before they were pushed
-            off their traditional lands. With their presence, community, and partnership, we have the opportunity to salvage
-            and restore a small portion of the original wetland in Mission Bay and revitalize historic Native American land.
-          </p>
-          <span class="read">Read article →</span>
-        </div>
-      </button>
-    </article>
+    {
+      c.articles.map((a, i) => (
+        <article class="article-card" data-text={searchText(a.title, a.byline, a.summary, a.keywords)}>
+          <button type="button" class="article-card__btn" data-open={`article-${i}`}>
+            <img src={thumb(a.cardImage)} alt="" loading="lazy" />
+            <div class="article-card__body">
+              <h3>{a.title}</h3>
+              <p class="byline">◼ {a.byline}</p>
+              <p set:html={rich(a.summary)} />
+              <span class="read">Read article →</span>
+            </div>
+          </button>
+        </article>
+      ))
+    }
   </div>
-  <p class="no-results" data-no-results hidden>No articles match your search.</p>
+  <p class="no-results" data-no-results hidden>{c.noResults}</p>
 
-  <h2 class="label">Articles We Like</h2>
+  <h2 class="label">{c.linksLabel}</h2>
   <div class="articles">
-    <article class="article-card" data-text="parcel 3 times the size of manhattan returned to northern calif tribe yurok klamath land back">
-      <a class="article-card__btn" href="https://www.sfgate.com/bayarea/article/parcel-size-manhattan-returned-california-tribe-20363588.php" target="_blank" rel="noopener">
-        <img src={img('ratio3x2_960.webp')} alt="" loading="lazy" />
-        <div class="article-card__body">
-          <h3>Parcel 3 times the size of Manhattan returned to Northern Calif. tribe</h3>
-          <p class="byline">◼ Sam Mauhay-Moore</p>
-          <p>
-            More than 47,000 acres of land along Northern California’s Klamath River was recently returned to the Yurok Tribe
-            in the state’s largest land back deal to date.
-          </p>
-          <span class="read">Read on SFGATE ↗</span>
-        </div>
-      </a>
-    </article>
+    {
+      c.links.map((l) => (
+        <article class="article-card" data-text={searchText(l.title, l.byline, l.summary, l.keywords)}>
+          <a class="article-card__btn" href={l.url} target="_blank" rel="noopener">
+            <img src={img(l.image)} alt="" loading="lazy" />
+            <div class="article-card__body">
+              <h3>{l.title}</h3>
+              <p class="byline">◼ {l.byline}</p>
+              <p set:html={rich(l.summary)} />
+              <span class="read">{l.linkLabel}</span>
+            </div>
+          </a>
+        </article>
+      ))
+    }
   </div>
 
-  <dialog class="reader" id="mission-bay" aria-labelledby="mb-title">
-    <button type="button" class="reader__close" aria-label="Close article">×</button>
-    <article>
-      <h2 id="mb-title">Restoring a People to Mission Bay, Revitalizing Historic Kumeyaay Land</h2>
-      <p class="lede">
-        San Diego’s indigenous people, the Kumeyaay, inhabited the Mission Bay area for years before they were pushed off
-        their traditional lands. With their presence, community, and partnership, we have the opportunity to salvage and
-        restore a small portion of the original wetland in Mission Bay and revitalize historic Native American land.
-      </p>
-      <p class="byline">Rebekah Loveless &amp; Brandon Linton, ’Lipay (Kumeyaay)/Cupa · February 8, 2023</p>
-      <figure>
-        <img src={img('Kumeyaay-canoe_SDhar.jpg')} alt="San Diego Audubon Society - Kumeyaay land" loading="lazy" />
-      </figure>
-      <p>
-        Prior to the Mission era, San Diego’s indigenous people, the Kumeyaay, inhabited the coasts, valleys, mountains, and
-        deserts of California and Baja. While many have historically been confined to reservations, cut off by borders,
-        forced into assimilation, or found other means of survival, their connection and love of their homeland has gone
-        unchanged since the birth of time. Fortunately, the Kumeyaay are resilient and remain in their unceded homeland.
-        With their presence, community, and partnership, we have the opportunity to salvage and restore a small portion of
-        the original wetland in Mission Bay and revitalize historic Native American land.
-      </p>
-      <p>
-        Through the De Anza area, the City has before them an opportunity for restoration of our depleted wetlands.
-        Restoration of our capacity to enjoy our natural resources. Restoration of natural habitat for wildlife and plant
-        life, and restoration of space for the original inhabitants to reestablish their connection with their native
-        Kumeyaay land and have equitable access.
-      </p>
-      <p>
-        Our elected officials have the unique chance to design and support a model project that puts San Diegans first and
-        protects Kumeyaay land. This project will create a space that allows for all inhabitants and visitors alike to enjoy
-        the natural beauty of a functioning wetland and the cultural education brought in by shining a light on the
-        importance of Kumeyaay traditional knowledge through land-management opportunities of historic San Diego native
-        land. The possibilities are endless.
-      </p>
-      <figure>
-        <img src={img('KF-sunrise-RL.jpg')} alt="Kendall-Frost Marsh Reserve - native american land" loading="lazy" />
-      </figure>
-      <p>
-        Those of us with intimate knowledge of the San Diego landscape would love to see the wetlands restored, the natural
-        harmony of man and earth restored, access for Kumeyaay to gather cultural resources and to gather as a people
-        restored. The Wildest plan allows accessibility to all life forms that inhabit San Diego native land, including
-        birds, mollusks, plants, and people. Imagine a place of cultural engagement, healing, and a feeling of welcomeness to
-        all. Not only do we create a place of healing, but also a chance for ecotourism, sustainability, and a chance for us
-        to define who we are to the world as a city and community. If done with the focus of inclusion, this plan could
-        create a legacy of sustainable mixed use.
-      </p>
-      <p class="meta">Photos courtesy of Roy Little and others</p>
-      <p class="meta">
-        Previously Published by <a href="https://rewildmissionbay.org/2023/02/08/restoring-a-people-to-mission-bay-revitalizing-historic-kumeyaay-land/" target="_blank" rel="noopener">ReWild Mission Bay</a>
-      </p>
-    </article>
-  </dialog>
+  {
+    c.articles.map((a, i) => (
+      <dialog class="reader" id={`article-${i}`} aria-labelledby={`article-${i}-title`}>
+        <button type="button" class="reader__close" aria-label="Close article">×</button>
+        <article>
+          <h2 id={`article-${i}-title`}>{a.title}</h2>
+          <p class="lede" set:html={rich(a.summary)} />
+          <p class="byline">{[a.byline, a.date].filter(Boolean).join(' · ')}</p>
+          {a.sections.map((s) => (
+            <Fragment>
+              {s.image && (
+                <figure>
+                  <img src={img(s.image)} alt={s.imageAlt} loading="lazy" />
+                </figure>
+              )}
+              {s.text && <p set:html={rich(s.text)} />}
+            </Fragment>
+          ))}
+          {a.credits.map((t) => (
+            <p class="meta" set:html={rich(t)} />
+          ))}
+        </article>
+      </dialog>
+    ))
+  }
 </Insights>
 
 <style>

@@ -1,26 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import { img } from '../lib/url';
+import { rich } from '../lib/rich';
+import c from '../content/newsletter.json';
 ---
 
-<Base
-  title="Newsletter Sign-Up - Renascence Project - Tribal Land Education"
-  description="Join Renascence Project in tribal land education. Empower communities by getting involved today. Get involved."
->
+<Base title={c.seo.title} description={c.seo.description || undefined}>
   <section class="section newsletter">
     <div class="container split">
       <div data-reveal>
-        <span class="eyebrow">Newsletter</span>
-        <h1>Join Our Movement for Change</h1>
-        <p class="lede">
-          At Renascence, we believe that healing the land and empowering communities is a collective effort. By joining our
-          newsletter, you'll be a part of a movement dedicated to revitalizing Indigenous stewardship and restoring our
-          local ecosystems. You'll receive updates on our latest projects, upcoming events, and opportunities to get
-          involved in our work.
-        </p>
-        <a class="btn btn--primary" href="#mailing-title">Sign up below ↓</a>
+        <span class="eyebrow">{c.eyebrow}</span>
+        <h1>{c.title}</h1>
+        <p class="lede" set:html={rich(c.text)} />
+        <a class="btn btn--primary" href="#mailing-title">{c.buttonLabel}</a>
       </div>
-      <img class="photo" src={img('GettyImages-1550071750-min-scaled.jpg')} alt="Renascence Project" data-reveal />
+      <img class="photo" src={img(c.image)} alt="Renascence Project" data-reveal />
     </div>
   </section>
 </Base>

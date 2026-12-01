@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { partners } from '../data/partners';
 import { url, img, thumb } from '../lib/url';
+import { rich } from '../lib/rich';
+import c from '../content/partners.json';
 ---
 
-<Base title="Partners - Renascence Project" overlayHeader>
-  <PageHero title="Our Partners" image="D44-1.webp">
-    <p>Collaborations grounded in reciprocity, Traditional Ecological Knowledge, and long-term relationships.</p>
+<Base title={c.seo.title} description={c.seo.description || undefined} overlayHeader>
+  <PageHero title={c.hero.title} image={c.hero.image}>
+    <p set:html={rich(c.hero.text)} />
   </PageHero>
 
   <section class="section">
@@ -30,8 +32,8 @@ import { url, img, thumb } from '../lib/url';
                   <div class="slide__text">
                     <span class="eyebrow">{p.name}</span>
                     <h2>{p.program}</h2>
-                    <p>{p.blurb}</p>
-                    <a class="btn btn--primary" href={url('/programs/')}>Read More</a>
+                    <p set:html={rich(p.blurb)} />
+                    <a class="btn btn--primary" href={url('/programs/')}>{c.carouselButtonLabel}</a>
                   </div>
                 </div>
               </article>
@@ -58,7 +60,7 @@ import { url, img, thumb } from '../lib/url';
       <path fill="currentColor" d="M0 32c240 40 480 48 720 24s480-48 720-24v48H0z"></path>
     </svg>
     <div class="container">
-      <h2 class="center">Connect With Our Partners</h2>
+      <h2 class="center">{c.directoryTitle}</h2>
       <ul class="directory__grid">
         {
           partners.map((p) => (

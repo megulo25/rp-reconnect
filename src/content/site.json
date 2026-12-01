@@ -1,0 +1,21 @@
+{
+  "description": "Renascence Project is a Kumeyaay-founded and -led ethnoecology community-based organization advancing Indigenous land stewardship, cultural revitalization and awareness to heal communities and the environment through collaboration and Traditional Ecological knowledge.",
+  "header": {
+    "buttonLabel": "Hear From Us"
+  },
+  "mailingList": {
+    "eyebrow": "Stay connected",
+    "title": "Join Our Mailing List",
+    "image": "mailing-circle.jpg",
+    "buttonLabel": "Sign Up",
+    "success": "You’re on the list — thank you for joining us!"
+  },
+  "footer": {
+    "text": "A Kumeyaay-founded and -led ethnoecology organization reconnecting community with land and providing healing through action."
+  },
+  "notFound": {
+    "title": "This trail doesn’t lead anywhere",
+    "text": "The page you’re looking for may have moved. Let’s get you back on the path.",
+    "buttonLabel": "Return Home"
+  }
+}

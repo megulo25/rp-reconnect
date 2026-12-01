@@ -1,0 +1,34 @@
+// Site admin for rp-reconnect.org. See README.md for setup.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rp-admin",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rp-admin",
+      // Replace with the id printed by: npx wrangler d1 create rp-admin
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // The public site, used for image previews.
+    "SITE_URL": "https://megulo25.github.io/rp-reconnect",
+    // The one owner account: can see the activity log and manage admins.
+    "SUPERUSER_EMAIL": "meguloabebe@gmail.com",
+    // Edits are committed here; the GitHub Pages workflow then redeploys.
+    "GITHUB_REPO": "megulo25/rp-reconnect",
+    "GITHUB_BRANCH": "main",
+    "CONTENT_STORE": "github"
+  }
+  // Secret (not in this file): GITHUB_TOKEN — set with `npx wrangler secret put GITHUB_TOKEN`
+}

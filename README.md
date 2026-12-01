@@ -14,14 +14,21 @@ npm run build    # outputs to dist/
 
 | What | File |
 | --- | --- |
+| **Page text and image choices** (edited from the admin) | `src/content/*.json` |
 | Pages (one file per URL) | `src/pages/` |
 | Site header, footer, mailing list band | `src/components/` |
 | Menu links | `src/data/nav.ts` |
-| Partners (carousel + directory) | `src/data/partners.ts` |
-| **Events** (page + `/events.ics` calendar feed) | `src/data/events.ts` |
+| Partners (carousel + directory) | `src/content/partners.json` |
+| **Events** (page + `/events.ics` calendar feed) | `src/content/events.json` |
 | **Form endpoints** | `src/config.ts` |
 | Colors, fonts, spacing | `src/styles/global.css` (`:root` tokens) |
 | Images / video | `public/images/`, `public/media/` (`public/images/thumbs/` = 800px versions) |
+
+## Site admin
+
+Logged-in admins can change page text and images at `/admin/` without touching code. Each save becomes a commit here, and the site redeploys automatically. Setup, roles and the activity log are described in [admin/README.md](admin/README.md).
+
+Text fields accept `**bold**`, `*italic*` and `[link text](https://…)`.
 
 ## Forms
 

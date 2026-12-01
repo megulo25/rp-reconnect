@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
+import { rich } from '../lib/rich';
+import content from '../content/site.json';
+const c = content.notFound;
 ---
 
 <Base title="Page Not Found - Renascence Project" mailingList={false}>
   <section class="section nf">
     <div class="narrow center">
       <span class="eyebrow">404</span>
-      <h1>This trail doesn’t lead anywhere</h1>
-      <p class="lede">The page you’re looking for may have moved. Let’s get you back on the path.</p>
-      <a class="btn btn--primary" href={url('/')}>Return Home</a>
+      <h1>{c.title}</h1>
+      <p class="lede" set:html={rich(c.text)} />
+      <a class="btn btn--primary" href={url('/')}>{c.buttonLabel}</a>
     </div>
   </section>
 </Base>

@@ -2,42 +2,22 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { thumb } from '../lib/url';
-
-const pillars = [
-  {
-    title: 'Our Mission',
-    image: 'GettyImages-545090448-min-scaled.jpg',
-    text: 'Our Mission is rooted in the belief that humans are an integral part of ecosystems and that environmental health depends on restoring this symbiotic relationship. We do this by reintroducing Traditional Ecological Knowledge (TEK), with a specific focus on vital wetland and watershed habitats. Through this work, we foster cultural access to ancestral lands and provide education rooted in Indigenous knowledge to heal both the community and the environment.',
-  },
-  {
-    title: 'Our Vision',
-    image: 'GettyImages-1154726056-min-scaled.jpg',
-    text: 'Our Vision is a future where Indigenous people and traditional philosophies lead the stewardship of their homelands, ensuring that cultural knowledge, ecological health, and community resilience are passed on for generations. We believe this work serves as a model that reflects a wider movement of positive change, inspiring other communities to reconnect with their own cultural traditions and local environments. In this way, Renascence creates ripples of positive change far beyond San Diego County.',
-  },
-  {
-    title: 'Our Values',
-    image: 'qtq80-qKnfq3.jpeg',
-    text: 'Our Values are rooted in the understanding that renascence—meaning rebirth or revival—is about the re-emergence of Kumeyaay cultural values and practices that have existed for hundreds of generations. We bring this enduring wisdom back to the forefront, recognizing that humans are a keystone species essential to the restoration of our lands and waters. Through mutual respect, partnership, and collaboration, we make this ancestral knowledge visible and active once again.',
-  },
-];
+import { rich } from '../lib/rich';
+import c from '../content/our-mission.json';
 ---
 
-<Base
-  title="Our Mission - Renascence Project - Indigenous Land Rights"
-  description="Discover Renascence Project's mission, focusing on indigenous land rights and community empowerment. Get involved today."
-  overlayHeader
->
-  <PageHero eyebrow="About Us" title="Mission | Vision | Values" image="GettyImages-1289534868-min-scaled.jpg" />
+<Base title={c.seo.title} description={c.seo.description || undefined} overlayHeader>
+  <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title} image={c.hero.image} />
 
   <section class="section">
     <div class="container pillars">
       {
-        pillars.map((p) => (
+        c.pillars.map((p) => (
           <article class="card pillar" data-reveal>
             <img class="card__media" src={thumb(p.image)} alt="" loading="lazy" />
             <div class="card__body">
               <h2>{p.title}</h2>
-              <p>{p.text}</p>
+              <p set:html={rich(p.text)} />
             </div>
           </article>
         ))

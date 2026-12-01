@@ -1,0 +1,38 @@
+{
+  "seo": {
+    "title": "Teachings - Renascence Project",
+    "description": ""
+  },
+  "heading": "TEACHINGS",
+  "intro": "Below we have provided supplemental information, teachings, and trainings to help cultivate the necessary knowledges for anthropological inquiry, environmental conservation, and more. We periodically add more to this page, so please visit frequently!",
+  "topics": [
+    {
+      "title": "What is T.E.K.?",
+      "intro": "T.E.K., or traditional ecological knowledge, is a... C L I C K the suns to learn more:",
+      "tiles": [
+        { "label": "Resource 1", "icon": "pixel-art-sun-icon-png.png", "href": "" },
+        { "label": "Resource 2", "icon": "pixel-art-sun-icon-png.png", "href": "" },
+        { "label": "Resource 3", "icon": "pixel-art-sun-icon-png.png", "href": "" }
+      ]
+    },
+    {
+      "title": "Understanding CEQA",
+      "intro": "CEQA. Click the clouds to learn more:",
+      "tiles": [
+        { "label": "Resource 1", "icon": "pngtree-pixel-art-white-cloud-graphic-isolated-vector-png-image_16480396-1.png", "href": "" },
+        { "label": "Resource 2", "icon": "pngtree-pixel-art-white-cloud-graphic-isolated-vector-png-image_16480396-1.png", "href": "" },
+        { "label": "Resource 3", "icon": "pngtree-pixel-art-white-cloud-graphic-isolated-vector-png-image_16480396-1.png", "href": "" }
+      ]
+    },
+    {
+      "title": "All About NAGPRA",
+      "intro": "NAGPRA is a federal law protecting Indigenous North American remains, objects, and cultural items. Click the watering cans to learn more:",
+      "tiles": [
+        { "label": "Read the Law", "icon": "image-13.jpg", "href": "" },
+        { "label": "NAGPRA Comics", "icon": "image-13.jpg", "href": "https://scholar.colorado.edu/concern/books/s7526d43c" },
+        { "label": "NAGPRA: Explained by Us", "icon": "image-13.jpg", "href": "" }
+      ]
+    }
+  ],
+  "footerImage": "image-16.jpg"
+}
